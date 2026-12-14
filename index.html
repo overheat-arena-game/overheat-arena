@@ -234,7 +234,7 @@ body.touch #trainP{top:auto;bottom:250px}
   </div>
 </div>
 <div id="trainP" hidden><b class="disp">훈련장</b><div id="trStat">-</div><div>T: 궁극기·스태미나 즉시 충전 · Esc: 메뉴<br>허수아비: 가만히 · 움직임 · 단상 위 · 원거리<br>트램펄린·불기둥·낭떠러지도 연습해 보세요</div></div>
-<div id="trCard" hidden><small>보스 보상 · 무작위 특성</small><b id="trN"></b><span id="trD"></span></div>
+<div id="trCard" hidden><small id="trR">보스 보상 · 무작위 특성</small><b id="trN"></b><span id="trD"></span></div>
 <div id="bossBar" hidden><b class="disp" id="bossN">보스</b><div><i id="bossF"></i></div></div>
 <div id="skills" hidden></div>
 <div id="xh" hidden><i></i><i></i><i></i><i></i><b></b><em id="hitm"></em></div>
@@ -289,7 +289,7 @@ body.touch #trainP{top:auto;bottom:250px}
     <div class="note" id="onNote">온라인 연결 확인 중…</div>
     <div class="keys" id="keysHelp"></div>
     <button class="big b-dark" id="bKeys" type="button" style="max-width:340px;margin:8px auto 0">⌨ 키 설정 (키 바꾸기)</button>
-    <p class="note"><b>훈련장</b>: 허수아비를 때리며 조작·스킬·피해량(DPS)을 익혀요. <b>레이드</b>: 혼자 또는 친구와 12개의 방을 돌파. 몬스터를 잡아 경험치로 레벨업(체력·공격력↑, 잠긴 스킬 해금)하고, 코인으로 상점에서 회복·무기·방어구를 사요. 4·8·12번째 방엔 보스가 기다리고, 보스를 잡으면 무작위 특성(화염 부여·신속·흡혈 등)을 하나 얻어요.</p>
+    <p class="note"><b>훈련장</b>: 허수아비를 때리며 조작·스킬·피해량(DPS)을 익혀요. <b>레이드</b>: 혼자 또는 친구와 12개의 방을 돌파. 몬스터를 잡아 경험치로 레벨업(체력·공격력↑, 잠긴 스킬 해금)하고, 코인으로 상점에서 회복·무기·방어구를 사요. 4·8·12번째 방엔 보스가 기다리고, 보스를 잡으면 무작위 특성을 하나 얻어요. 운이 좋으면 화염 부여·흡혈 같은 희귀 특성, 아니면 평범한 특성이에요.</p>
   </div>
 </div>
 
@@ -447,7 +447,18 @@ const TRAITS=[
   {id:'frost',n:'서리 부여',d:'맞은 적이 1.2초간 35% 느려짐',c:'#9fe8ff'},
   {id:'chain',n:'연쇄 번개',d:'4번째 공격마다 근처 적에게 번개 (60% 피해)',c:'#8fd8ff'},
   {id:'ultc',n:'궁극기 충전',d:'궁극기 게이지가 60% 더 빨리 참',c:'#c99bff'},
-  {id:'thorn',n:'가시 갑옷',d:'받은 피해의 30%를 공격자에게 반사',c:'#d0ff60'}
+  {id:'thorn',n:'가시 갑옷',d:'받은 피해의 30%를 공격자에게 반사',c:'#d0ff60'},
+  /* plain ones: luck matters */
+  {id:'edge',n:'무딘 숫돌',d:'공격력 5%↑',c:'#b8b0c0',low:1},
+  {id:'coat',n:'두꺼운 외투',d:'받는 피해 5%↓',c:'#b8b0c0',low:1},
+  {id:'sturdy',n:'튼튼한 허리',d:'최대 체력 +10',c:'#b8b0c0',low:1},
+  {id:'step',n:'가벼운 신발',d:'이동 속도 5%↑',c:'#b8b0c0',low:1},
+  {id:'breath',n:'숨 고르기',d:'기력 회복 10%↑',c:'#b8b0c0',low:1},
+  {id:'luck',n:'동전 주머니',d:'코인 획득 15%↑',c:'#b8b0c0',low:1},
+  {id:'wise',n:'메모 습관',d:'경험치 획득 10%↑',c:'#b8b0c0',low:1},
+  {id:'ember',n:'미지근한 불씨',d:'10% 확률로 적을 1초간 태움',c:'#b8b0c0',low:1},
+  {id:'glass',n:'유리 대포',d:'공격력 15%↑ · 대신 받는 피해 15%↑',c:'#ff9a9a',low:1},
+  {id:'giant',n:'굼뜬 거인',d:'최대 체력 25%↑ · 대신 이동 속도 10%↓',c:'#ff9a9a',low:1}
 ];
 const TRAIT={};TRAITS.forEach(t=>TRAIT[t.id]=t);
 const tr=(f,id)=>mode==='raid'&&!!f&&!f.isMon&&!!f.traits&&f.traits.includes(id);
@@ -761,9 +772,9 @@ function resetF(f,x,z,face){
 }
 function recalc(f){
   const old=f.mhp;
-  f.mhp=Math.round((f.H.hp*(1+.1*(f.lv-1))+f.ups.hp*25)*(tr(f,'vital')?1.3:1));
-  f.atkM=(1+.08*(f.lv-1))*(1+.15*f.ups.atk);
-  f.defM=(RAID_DEF[f.H.id]||1)*Math.pow(.9,f.ups.def)*(tr(f,'skin')?.8:1);
+  f.mhp=Math.round((f.H.hp*(1+.1*(f.lv-1))+f.ups.hp*25+(tr(f,'sturdy')?10:0))*(tr(f,'vital')?1.3:1)*(tr(f,'giant')?1.25:1));
+  f.atkM=(1+.08*(f.lv-1))*(1+.15*f.ups.atk)*(tr(f,'edge')?1.05:1)*(tr(f,'glass')?1.15:1);
+  f.defM=(RAID_DEF[f.H.id]||1)*Math.pow(.9,f.ups.def)*(tr(f,'skin')?.8:1)*(tr(f,'coat')?.95:1)*(tr(f,'glass')?1.15:1);
   if(f.hp>0)f.hp=Math.min(f.mhp,f.hp+Math.max(0,f.mhp-old));
 }
 function resetProgress(f){f.lv=1;f.xp=0;f.coins=0;f.ups={atk:0,def:0,hp:0};f.traits=[];f.chainN=0;recalc(f);f.hp=f.mhp;f.ult=0;f.koT=0;f.rig.g.rotation.x=0}
@@ -1187,7 +1198,8 @@ function applyHit(v,o,H,sx,sz){
 }
 let burns=[];
 function traitProcs(v,o,H,dmg){
-  if(tr(o,'fire')){const b=burns.find(b=>b.v===v&&b.o===o);if(b)b.t=2;else burns.push({v,o,t:2,k:.5})}
+  if(tr(o,'fire')){const b=burns.find(b=>b.v===v&&b.o===o);if(b)b.t=Math.max(b.t,2);else burns.push({v,o,t:2,k:.5})}
+  else if(tr(o,'ember')&&Math.random()<.1){const b=burns.find(b=>b.v===v&&b.o===o);if(b)b.t=Math.max(b.t,1);else burns.push({v,o,t:1,k:.5})}
   if(tr(o,'leech'))o.hp=Math.min(o.mhp,o.hp+dmg*.08);
   if(tr(o,'chain')&&++o.chainN%4===0){
     let best=null,bd=49;for(const m of mons){if(m===v||m.hp<=0)continue;const d=(m.x-v.x)**2+(m.z-v.z)**2;if(d<bd){bd=d;best=m}}
@@ -1204,10 +1216,12 @@ function stepBurns(dt){
   burns=burns.filter(b=>b.t>0);
 }
 let trCardT=0;
-function showTrait(t){$('trN').textContent=t.n;$('trN').style.color=t.c;$('trD').textContent=t.d;$('trCard').hidden=false;clearTimeout(trCardT);trCardT=setTimeout(()=>$('trCard').hidden=true,3800)}
+function showTrait(t){$('trR').textContent='보스 보상 · '+(t.low?'평범한 특성':'희귀 특성');$('trCard').style.borderColor=t.low?'#8a8098':'#ffd84a';$('trN').textContent=t.n;$('trN').style.color=t.c;$('trD').textContent=t.d;$('trCard').hidden=false;clearTimeout(trCardT);trCardT=setTimeout(()=>$('trCard').hidden=true,3800)}
 function grantTrait(f){
   const pool=TRAITS.filter(t=>!f.traits.includes(t.id));if(!pool.length)return null;
-  const t=pool[Math.floor(Math.random()*pool.length)];f.traits.push(t.id);recalc(f);
+  const W=t=>t.low?1.4:1;let r=Math.random()*pool.reduce((a,t)=>a+W(t),0),t=pool[pool.length-1];
+  for(const q of pool){r-=W(q);if(r<=0){t=q;break}}
+  f.traits.push(t.id);recalc(f);
   return t;
 }
 function hurtEnv(f,dmg){
@@ -1588,10 +1602,10 @@ function stepF(f,inp,dt,player){
   if(f.stun>0){const k=Math.exp(-dt*(f.grounded?6:.8));f.vx*=k;f.vz*=k}
   else if(f.dashT>0){}
   else{
-    const sp=f.H.spd*(tr(f,'gale')?1.2:1)*(f.buff.sp>0?1.35:1)*(f.rage>0?1.2:1)*(f.slowT>0?f.slowF:1)*(f.lock>0?f.mm:1)*(f.flinch>0?.5:1);
+    const sp=f.H.spd*(tr(f,'gale')?1.2:1)*(tr(f,'step')?1.05:1)*(tr(f,'giant')?.9:1)*(f.buff.sp>0?1.35:1)*(f.rage>0?1.2:1)*(f.slowT>0?f.slowF:1)*(f.lock>0?f.mm:1)*(f.flinch>0?.5:1);
     const k=1-Math.exp(-dt*(f.grounded?14:4));f.vx=mix(f.vx,mx*sp,k);f.vz=mix(f.vz,mz*sp,k);
   }
-  if(f.lock<=0&&f.dashT<=0)f.st=Math.min(100,f.st+(f.st<25?16:22)*(f.buff.sp>0?1.3:1)*(tr(f,'vital')?1.3:1)*dt);
+  if(f.lock<=0&&f.dashT<=0)f.st=Math.min(100,f.st+(f.st<25?16:22)*(f.buff.sp>0?1.3:1)*(tr(f,'vital')?1.3:1)*(tr(f,'breath')?1.1:1)*dt);
   const px=f.x,pz=f.z;
   physics(f,dt);
   f.moved=dt>0?Math.hypot(f.x-px,f.z-pz)/dt:0;
@@ -1857,8 +1871,9 @@ function monDie(m){
 function reward(m){
   if(m.rewarded)return;m.rewarded=true;RAID.kills++;
   if(!m.H.xp&&!m.H.coin)return;
-  me.xp+=m.H.xp;me.coins+=m.H.coin;
-  floatText(m.x,m.y+2.6*m.H.sc,m.z,`+${m.H.xp} XP · +${m.H.coin} 코인`,'info');sfx('coin');
+  const gx=Math.round(m.H.xp*(tr(me,'wise')?1.1:1)),gc=Math.round(m.H.coin*(tr(me,'luck')?1.15:1));
+  me.xp+=gx;me.coins+=gc;
+  floatText(m.x,m.y+2.6*m.H.sc,m.z,`+${gx} XP · +${gc} 코인`,'info');sfx('coin');
   checkLevel(me);
 }
 function checkLevel(f){
