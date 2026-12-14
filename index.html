@@ -165,7 +165,7 @@ h1{margin:4px 0 0;font-size:clamp(46px,9vw,88px);line-height:1;color:#fff;-webki
 .kb{min-height:40px;border:2px solid #000;border-radius:8px;background:#fff;color:#000;font-weight:900;font-size:14px;box-shadow:0 3px 0 #000;padding:2px 6px}
 .kb.empty{background:#3a3150;color:#fff9}
 .kb.wait{background:var(--gold);color:#000;animation:blink .45s infinite alternate}
-#lheroes{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
+#lheroes,#rheroes{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
 #lheroes .hc:disabled{opacity:.55;cursor:not-allowed}
 #lopp{font-size:16px;font-weight:900;opacity:1}
 @media (max-width:600px){.kr{grid-template-columns:minmax(0,1fr) 92px 92px;font-size:13px}}
@@ -323,6 +323,7 @@ body.touch #trainP{top:auto;bottom:250px}
   <div class="card rcard">
     <div id="rtitle" class="disp">승리!</div>
     <p class="sub" id="rsub"></p>
+    <div id="rpick" hidden><p class="note" style="margin:0">다음 판 영웅 (바꾸려면 누르세요)</p><div class="heroes" id="rheroes"></div></div>
     <button class="big b-red disp" id="bRe" type="button">다시 하기</button>
     <button class="big b-dark" id="bMenu" type="button">메뉴로</button>
   </div>
@@ -358,7 +359,7 @@ const HEROES=[
   {id:'titan',n:'강철',role:'건틀릿 · 근접 탱커 (받는 피해 12%↓)',col:0x5b6270,css:'#9aa3b5',acc:0xff7a1a,hair:0x222222,hp:150,spd:6.6,w:'fist',sc:1.15,pref:1.5,bR:2.2,uR:5,stats:[5,3,3,1],
    sk:{J:{n:'3연 펀치',d:'10 · 10 · 16, 막타에 띄움',cost:4,cd:.3},K:{n:'돌진 어퍼',d:'바라보는 방향으로 멀리 돌진해 들이받고 띄움. 16',cost:30,cd:3.5},L:{n:'지진',d:'뛰어올라 내려찍어 주변 기절. 14',cost:40,cd:8},U:{n:'분노',d:'포효(15) 후 7초간 공격력 1.4배, 받는 피해 30%↓, 경직 무시'}}},
   {id:'yuki',n:'유키',role:'카타나 · 암살자',col:0xeeeef4,css:'#ff5d73',acc:0xd7263d,hair:0x161020,hp:100,spd:7.0,w:'katana',sc:.98,pref:2,bR:2.7,uR:15,stats:[3,5,4,2],
-   sk:{J:{n:'3연 베기',d:'8 · 8 · 14, 넓게 벤다',cost:4,cd:.3},K:{n:'질풍참',d:'무적 상태로 바라보는 방향으로 돌진하며 관통 베기. 18',cost:30,cd:5},L:{n:'반격 자세',d:'0.75초 안에 맞으면 무효화하고 반격 22',cost:25,cd:7},U:{n:'천검난무',d:'조준선 근처 15m 안의 보이는 적에게 순간이동해 8연속 베기. 총 62'}}},
+   sk:{J:{n:'3연 베기',d:'8 · 8 · 14, 막타에 띄워 날림 (이후 0.8초 쉬기)',cost:4,cd:.3},K:{n:'질풍참',d:'무적 상태로 바라보는 방향으로 돌진하며 관통 베기. 18',cost:30,cd:5},L:{n:'반격 자세',d:'0.75초 안에 맞으면 무효화하고 반격 22',cost:25,cd:7},U:{n:'천검난무',d:'조준선 근처 15m 안의 보이는 적에게 순간이동해 8연속 베기. 총 62'}}},
   {id:'bron',n:'브론',role:'대검 · 브루저',col:0x8a5a32,css:'#e8c35a',acc:0xe8c35a,hair:0x5a3a1a,hp:140,spd:6.3,w:'greatsword',sc:1.1,pref:2.4,bR:3,uR:15,stats:[4,2,5,2],
    sk:{J:{n:'대검 휘두르기',d:'13 · 18, 휘두르는 동안 경직 무시',cost:6,cd:.55},K:{n:'대지 가르기',d:'바라보는 방향으로 뻗는 충격파. 20 + 띄움',cost:30,cd:5},L:{n:'회전베기',d:'1.2초간 돌며 연속 타격 8×4',cost:35,cd:7},U:{n:'심판의 일격',d:'조준한 지점(최대 15m, 높은 곳 포함)으로 도약해 내려찍기. 40 + 기절'}}},
   {id:'luna',n:'루나',role:'지팡이 · 마법사',col:0x6a3fd8,css:'#a98bff',acc:0x6ff3ff,hair:0xe8e0ff,hp:80,spd:6.3,w:'staff',sc:.95,ranged:true,pref:10,bR:16,uR:24,stats:[2,3,4,4],
@@ -1040,6 +1041,7 @@ function koFx(v,ux,uz){
   burst(v.x,v.y+1.3,v.z,60,0xffe58a,15,{life:1.5,fy:v.y});ringFx(v.x,v.y+1.3,v.z,0xff4d6d,2.4);
 }
 function hitFx(v,dmg,fxc){
+  v.barT=performance.now();
   const hx=v.x,hy=v.y+1.35*v.H.sc,hz=v.z;const big=dmg>=14,small=dmg<6;
   burst(hx,hy,hz,big?34:small?8:16,fxc||0xffe58a,big?11:7,{life:big?1.1:.7,fy:v.y});
   if(!small)burst(hx,hy,hz,big?14:5,0xff5a2a,big?7:5,{fy:v.y});
@@ -1226,8 +1228,9 @@ const ACT={
     U(f,c){lockAct(f,.6,'roar',0,0,.25);f.rage=7;f.armor=.6;ultFx(f);after(f,.25,()=>explode(f,f.x,f.y,f.z,5,{dmg:15,stun:.6,kb:12,up:4},0xff3030),false)}
   },
   yuki:{
-    J(f,c){const n=c.c%3,big=n===2;lockAct(f,big?.46:.3,'slash'+n,.55,0,big?.12:.08);fwd(f,4);
-      strike(f,big?.12:.08,.1,{range:2.6,arc:1.4,H:big?{dmg:14,stun:.5,kb:8}:{dmg:8,stun:.3,kb:2.5}});
+    J(f,c){const n=c.c%3,big=n===2;lockAct(f,big?.5:.3,'slash'+n,.55,0,big?.12:.08);fwd(f,4);
+      if(big){f.cd.J=.8;f.comboT=0;f.bufK=null}
+      strike(f,big?.12:.08,.1,{range:2.6,arc:1.4,H:big?{dmg:14,stun:.6,kb:12,up:5}:{dmg:8,stun:.3,kb:2.5}});
       after(f,big?.12:.08,()=>{arcFx(f.x,f.y+1.2,f.z,f.face,'w',0xffd0d8,n===1?.5:n===2?-.4:0);sfx('slash',big?1.3:1)})},
     K(f,c){lockAct(f,.42,'dashslash',0,0,.02);f.inv=.32;const sx=f.x,sy=f.y,sz=f.z;if(f.local){f.dashT=.25;fwd(f,27)}sfx('dash');
       strike(f,0,.28,{shape:'circle',seg:dashSeg(c,6.7),range:1.3,H:{dmg:18,stun:.5,kb:4,fx:0xff8fa0}});
@@ -1429,9 +1432,9 @@ function separate(a,b){
 function separateAll(){const L=allF().filter(f=>f.hp>0);for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)separate(L[i],L[j])}
 
 /* ---------- AI ---------- */
-function steer(f,inp,strafe){
+function steer(f,inp,strafe,ignore){
   for(const S of SOLIDS){
-    if(S.t==='ramp'||S.h<=f.y+STEP)continue;
+    if(S===ignore||S.t==='ramp'||S.h<=f.y+STEP)continue;
     const cx=S.t==='cyl'?S.x:clamp(f.x,S.x-S.hx,S.x+S.hx),cz=S.t==='cyl'?S.z:clamp(f.z,S.z-S.hz,S.z+S.hz);
     const px=f.x-cx,pz=f.z-cz,pd=Math.hypot(px,pz)||1,rr=S.t==='cyl'?S.r:0;
     if(pd<rr+1.6+.4*f.H.sc&&(px*inp.mx+pz*inp.mz)<0){inp.mx+=px/pd*.7+(-pz/pd)*strafe*.9;inp.mz+=pz/pd*.7+(px/pd)*strafe*.9}
@@ -1447,7 +1450,7 @@ function steer(f,inp,strafe){
   }
   const r=Math.hypot(f.x,f.z);if(r>AR-2){inp.mx-=f.x/r*1.2;inp.mz-=f.z/r*1.2}
 }
-function mkBrain(lv){return {lv,t:rnd(0,5),strafe:Math.random()<.5?1:-1,cool:rnd(.3,.8),seen:new Set(),react:[],think:0,comboLeft:0,stuck:0,ph:rnd(0,9)}}
+function mkBrain(lv){return {lv,skip:new Set(),itemId:-1,itemT:0,t:rnd(0,5),strafe:Math.random()<.5?1:-1,cool:rnd(.3,.8),seen:new Set(),react:[],think:0,comboLeft:0,stuck:0,ph:rnd(0,9)}}
 function aiIn(f,o,B,dt){
   const D=DIFF[B.lv],H=f.H,inp={mx:0,mz:0,J:false,Jh:false,K:false,L:false,U:false,d:false,j:false};
   f.turnRate=D.turn;
@@ -1472,7 +1475,10 @@ function aiIn(f,o,B,dt){
   const due=B.react.find(r=>r.t<=0);B.react=B.react.filter(r=>r.t>0);
   if(due&&f.st>=24&&canAct(f)){inp.d=true;const s=Math.random()<.5?1:-1;inp.mx=-uz*s;inp.mz=ux*s;return inp}
   let goal=null;
-  if(items.length){let best=1e9;for(const it of items){const di=Math.hypot(it.x-f.x,it.z-f.z);const want=it.type==='heal'?f.hp<f.mhp*.7:it.type==='ul'?f.ult<80:true;if(want&&di<best&&di<d+4){best=di;goal=it}}}
+  if(items.length){let best=1e9;for(const it of items){const di=Math.hypot(it.x-f.x,it.z-f.z);const want=it.type==='heal'?f.hp<f.mhp*.7:it.type==='ul'?f.ult<80:true;if(want&&!B.skip.has(it.id)&&di<best&&di<d+4){best=di;goal=it}}}
+  /* give up on an item it cannot reach (e.g. on a tall block) instead of circling it */
+  if(goal){if(B.itemId===goal.id){B.itemT+=dt;if(B.itemT>4){B.skip.add(goal.id);goal=null}}else{B.itemId=goal.id;B.itemT=0}}
+  const goalS=goal?SOLIDS.find(S=>S.t!=='ramp'&&inside(S,goal.x,goal.z,0)&&topAt(S,goal.x,goal.z)>f.y+STEP):null;
   const reach=.45*o.H.sc;
   const pref=(f.st<25&&H.pref<5?5:H.pref)+reach;
   if(goal&&(B.lv>0||Math.random()<.5)){const gx=goal.x-f.x,gz=goal.z-f.z,gl=Math.hypot(gx,gz)||1;inp.mx=gx/gl;inp.mz=gz/gl}
@@ -1482,7 +1488,8 @@ function aiIn(f,o,B,dt){
     if(Math.random()<dt*.4)B.strafe*=-1;
     if(!los){inp.mx+=-uz*B.strafe*1.1;inp.mz+=ux*B.strafe*1.1}
   }
-  steer(f,inp,B.strafe);
+  steer(f,inp,B.strafe,goalS);
+  if(goalS&&f.grounded&&Math.hypot(goal.x-f.x,goal.z-f.z)<(goalS.t==='cyl'?goalS.r:Math.max(goalS.hx,goalS.hz))+2)inp.j=true;
   const ml=Math.hypot(inp.mx,inp.mz);if(ml>0){inp.mx=inp.mx/ml*D.spd;inp.mz=inp.mz/ml*D.spd}
   if(f.grounded&&ml>.3&&f.moved<1.2&&f.lock<=0){B.stuck+=dt;if(B.stuck>.3){inp.j=true;B.stuck=0;B.strafe*=-1}}else B.stuck=0;
   if(f.grounded&&o.y-f.y>.9&&d<4.5&&Math.random()<dt*3)inp.j=true;
@@ -1998,7 +2005,7 @@ function remoteHurt(dmg,kind){
 function syncMatch(m){
   const [r,phi,w0,w1,tm,mn,win]=m.map(v=>num(v));
   const ph=PHC[phi]||'intro';
-  if(mn!==M.matchNo){M.matchNo=mn;$('result').hidden=true}
+  if(mn!==M.matchNo){M.matchNo=mn;$('result').hidden=true;rebuildOnline()}
   if(r!==M.round||(ph==='intro'&&M.ph!=='intro')){M.w=[w1,w0];startRound(r)}
   if(ph!==M.ph){
     if(ph==='fight'&&M.ph==='intro'){ann('FIGHT!');sfx('bell')}
@@ -2094,8 +2101,18 @@ function toMenu(){
   clearMons();buildMap(mapPick==='rand'?'colo':mapPick);
   demoSetup();
 }
+function renderRPick(){
+  const on=mode==='ai'||mode==='online';$('rpick').hidden=!on;if(!on)return;
+  const dis=mode==='online'&&net.rm===M.matchNo;
+  $('rheroes').innerHTML=HEROES.map(h=>`<button type="button" class="hc${h.id===myHero?' on':''}" data-h="${h.id}"${dis?' disabled':''}><div class="ic" style="background:${h.css}">${svgIcon(h.w)}</div><b class="disp">${h.n}</b><small>${h.role.split(' · ')[0]}</small></button>`).join('');
+}
+$('rheroes').addEventListener('click',e=>{const b=e.target.closest('.hc');if(!b||b.disabled)return;myHero=b.dataset.h;renderHeroes();renderRPick()});
+function rebuildOnline(){
+  const o=oppPresence(),oh=o&&HERO[o.h]?o.h:op.H.id;
+  if(me.H.id!==myHero||op.H.id!==oh){setFighters(myHero,oh);op.local=false;net.oppHero=oh;net.oppSeen=false;net.lastIN=null;setupHud()}
+}
 function showResult(win){
-  exitLock();
+  exitLock();renderRPick();
   const t=$('rtitle');t.textContent=win?'승리!':'패배…';t.className='disp '+(win?'win':'lose');
   $('rsub').textContent=`${me.H.n} ${M.w[0]} : ${M.w[1]} ${op.H.n} · ${MAPS[curMap].n}`+(mode==='ai'?` · AI ${DIFF[diff].n}`:' · 온라인');
   $('bRe').textContent='다시 하기';$('bRe').disabled=false;$('result').hidden=false;
@@ -2174,9 +2191,9 @@ $('bJoin').onclick=joinRoom;
 $('code').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom()});
 $('bLeave').onclick=toMenu;$('mbtn').onclick=toMenu;$('bMenu').onclick=toMenu;
 $('bRe').onclick=()=>{
-  if(mode==='ai'){$('result').hidden=true;startMatch();tryLock()}
+  if(mode==='ai'){$('result').hidden=true;if(me.H.id!==myHero){setFighters(myHero,op.H.id);op.local=true;brainMe=mkBrain(2);setupHud()}startMatch();tryLock()}
   else if(mode==='raid'){if(!net.on){startRaidRun();tryLock()}else{net.rm=RAID.runNo;$('bRe').textContent='동료 기다리는 중…';$('bRe').disabled=true}}
-  else if(mode==='online'){net.rm=M.matchNo;$('bRe').textContent='상대 기다리는 중…';$('bRe').disabled=true}
+  else if(mode==='online'){net.rm=M.matchNo;$('bRe').textContent='상대 기다리는 중…';$('bRe').disabled=true;renderRPick()}
 };
 
 /* HUD */
@@ -2217,12 +2234,12 @@ function hud(dt){
   }
   xh.classList.toggle('on',!!(aimHit&&aimHit.f));
   lockHint.hidden=IS_TOUCH||TEST.auto||locked||!inGame()||!$('result').hidden||!$('shop').hidden;
-  if(op&&op.hp>0){
+  if(op&&op.hp>0&&(!isPvP()||performance.now()-(op.barT||-1e9)<1800)){
     tv.set(op.x,op.y+2.5*op.H.sc,op.z).project(cam);
     if(tv.z<1&&Math.abs(tv.x)<.95&&Math.abs(tv.y)<.95){otag.style.display='block';otag.style.transform=`translate(${(tv.x*.5+.5)*innerWidth}px,${(-tv.y*.5+.5)*innerHeight-24}px)`;otb.style.width=(op.hp/op.mhp*100)+'%'}
     else otag.style.display='none';
   }else otag.style.display='none';
-  const at=isPvP()?op:mode==='raid'?nearestEnemy(me):null;
+  const at=mode==='raid'?nearestEnemy(me):null;
   if(at&&at.hp>0){
     tv.set(at.x,at.y+1.2*at.H.sc,at.z).project(cam);
     if(tv.z<1&&Math.abs(tv.x)<.95&&Math.abs(tv.y)<.95)oarr.style.display='none';
@@ -2342,7 +2359,7 @@ function sim(dt){
     }else{
       stepF(me,inp,dt,!auto);remoteStep(dt);separateAll();combatStep(dt);
       if(net.host){
-        if(M.ph==='over'){if(net.rm===M.matchNo&&net.oppRm===M.matchNo){M.matchNo++;$('result').hidden=true;startMatch()}}
+        if(M.ph==='over'){if(net.rm===M.matchNo&&net.oppRm===M.matchNo){M.matchNo++;$('result').hidden=true;rebuildOnline();startMatch()}}
         else matchStep(dt);
         if(fighting)spawnItemMaybe(dt);
       }
@@ -2366,7 +2383,7 @@ function sim(dt){
 function combatStep(dt){stepTimers(dt);stepProjs(dt);stepStrikes(dt);stepZones(dt)}
 
 if(location.hostname==='localhost')window.__oh={TEST,setBrain:lv=>{brainMe=mkBrain(lv)},get me(){return me},get op(){return op},get mons(){return mons},M,RAID,get mode(){return mode},doAction:k=>doAction(me,k),setUlt:v=>{me.ult=v},net,look:(y,p)=>{camYaw=y;camPitch=p},get aimHit(){return aimHit},solidAt,groundAt,buildMap,startTrain,startRaid:()=>beginRaid(false),enterRoom,
-  killAll:()=>{for(const m of mons)if(m.local&&m.hp>0){m.hp=0;monDie(m)}},get curMap(){return curMap},buyItem};
+  killAll:()=>{for(const m of mons)if(m.local&&m.hp>0){m.hp=0;monDie(m)}},get curMap(){return curMap},buyItem,addItem:(t,x,z)=>addItem(++itemSeq,t,x,z),get items(){return items}};
 buildMap('colo');renderHeroes();demoSetup();
 requestAnimationFrame(frame);
 }
