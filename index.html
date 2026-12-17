@@ -492,6 +492,13 @@ const MONS={
   knight:{id:'knight',n:'방패 기사',kind:'knight',guard:.35,skin:0xb0b8c8,col:0x5a6478,acc:0xe0e6f0,hair:0,eye:0xff5040,head:'horns',w:'katana',sc:1.12,hp:95,spd:4.6,dmg:11,range:2.6,cd:1.8,xp:24,coin:9,stunR:.7,kbR:.6},
   golemKing:{id:'golemKing',n:'바위 거인 왕',kind:'boss',boss:true,skin:0x7a7a86,col:0x4a4a56,acc:0x40e0ff,hair:0,eye:0x40e0ff,head:'horns',w:'fist',sc:2.3,hp:650,spd:3.8,dmg:14,range:4.4,cd:2,xp:0,coin:0,stunR:0,kbR:.1,turn:2.4,sum:'wolf',sumR:'archer',rageC:0x40e0ff},
   witch:{id:'witch',n:'서리 마녀',kind:'boss',boss:true,ranged:true,skin:0xd0e8ff,col:0x1a2a5a,acc:0x9fe8ff,hair:0,eye:0x9fe8ff,head:'hood',w:'staff',sc:1.7,hp:700,spd:4.6,dmg:13,range:16,cd:1.7,xp:0,coin:0,stunR:0,kbR:.15,turn:3.2,sum:'wolf',sumR:'frost',rageC:0x9fe8ff},
+  /* newer enemies: each one asks for a different answer */
+  assassin:{id:'assassin',n:'그림자 자객',kind:'assassin',skin:0x3a3448,col:0x1a1624,acc:0x9a6aff,hair:0,eye:0xd06aff,head:'hood',w:'katana',sc:.9,hp:38,spd:6.4,dmg:12,range:2.2,cd:1.6,xp:16,coin:6},
+  sniper:{id:'sniper',n:'해골 저격수',kind:'sniper',ranged:true,skin:0xe8e0d0,col:0x3a3a2a,acc:0xff3030,hair:0,eye:0xff2020,head:'none',w:'pistol',sc:.92,hp:30,spd:4,dmg:18,range:26,cd:4.6,xp:18,coin:7},
+  slime:{id:'slime',n:'분열 슬라임',kind:'slime',skin:0x6adf5a,col:0x4ab83a,acc:0xb8ff9a,hair:0,eye:0x1a3a1a,head:'none',w:'fist',sc:1.25,hp:70,spd:3.8,dmg:9,range:2.4,cd:2,xp:12,coin:4,split:'slimeS',kbR:.7},
+  slimeS:{id:'slimeS',n:'꼬마 슬라임',kind:'slime',skin:0x8aef7a,col:0x6ad85a,acc:0xd8ffc0,hair:0,eye:0x1a3a1a,head:'none',w:'fist',sc:.72,hp:24,spd:5.4,dmg:5,range:1.9,cd:1.5,xp:4,coin:1},
+  wraith:{id:'wraith',n:'망령',kind:'wraith',skin:0xc8d8e8,col:0x3a4a6a,acc:0x9ad8ff,hair:0,eye:0x9ad8ff,head:'hood',w:'katana',sc:1,hp:58,spd:5.2,dmg:11,range:2.5,cd:1.6,xp:20,coin:7},
+  drummer:{id:'drummer',n:'전쟁 북 고블린',kind:'drummer',ranged:true,skin:0x6a9a4a,col:0x7a3a1a,acc:0xff5a3a,hair:0,eye:0xffe040,head:'ears',w:'fist',sc:.9,hp:50,spd:4.2,dmg:6,range:11,cd:2.2,xp:18,coin:7},
   /* room gimmick objects: they never move or attack */
   crystal:{id:'crystal',n:'수호 수정',kind:'obj',obj:'crystal',w:'fist',col:0x3a8ad8,acc:0x9ff0ff,hair:0,sc:1,hp:55,spd:0,dmg:0,range:0,cd:99,xp:6,coin:3,stunR:0,kbR:0},
   rune1:{id:'rune1',n:'봉인 룬 1',kind:'obj',obj:'rune',num:1,w:'fist',col:0x6a6a78,acc:0xff5a4a,hair:0,sc:1,hp:40,spd:0,dmg:8,range:0,cd:99,xp:6,coin:3,stunR:0,kbR:0},
@@ -526,9 +533,9 @@ const GIM={
 };
 const GIMK=Object.keys(GIM);
 function srng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const MCOST={grunt:1,archer:1.2,wolf:.8,bomber:1,caster:1.5,frost:1.4,knight:2,shaman:1.8,brute:3};
-const MTIER=[['grunt','archer','wolf','bomber'],['caster','frost','knight','shaman'],['brute']];
-const MNAME={grunt:'해골',archer:'석궁병',wolf:'늑대',bomber:'폭탄 고블린',caster:'마도사',shaman:'주술사',frost:'서리 정령',knight:'방패 기사',brute:'골렘'};
+const MCOST={grunt:1,archer:1.2,wolf:.8,bomber:1,caster:1.5,frost:1.4,knight:2,shaman:1.8,brute:3,assassin:1.5,slime:1.6,drummer:1.7,sniper:1.9,wraith:1.9};
+const MTIER=[['grunt','archer','wolf','bomber'],['caster','frost','knight','shaman','assassin','slime','drummer'],['brute','sniper','wraith']];
+const MNAME={grunt:'해골',archer:'석궁병',wolf:'늑대',bomber:'폭탄 고블린',caster:'마도사',shaman:'주술사',frost:'서리 정령',knight:'방패 기사',brute:'골렘',assassin:'자객',sniper:'저격수',slime:'슬라임',slimeS:'슬라임',wraith:'망령',drummer:'북 고블린'};
 const MAPN={colo:'투기장',flat:'벌판',trap:'함정 지대',plaza:'광장',ruins:'폐허'};
 const RMOD={
   elite:{n:'정예',d:'강력한 정예 몬스터가 섞여 있어요 (보상 3배)'},
@@ -1174,6 +1181,7 @@ function nextRune(){let n=0;for(const m of mons)if(m.H.obj==='rune'&&m.hp>0&&(!n
 function gimMul(v,o){
   if(mode!=='raid'||!v.isMon)return 1;
   const H=v.H,t=simT;
+  if(H.kind==='wraith'&&v.invisT>0){if((v.gimT||0)<t){v.gimT=t+.7;floatText(v.x,v.y+2.6,v.z,'실체 없음!','blk')}return 0}
   if(H.obj==='rune'){const nx=nextRune();if(H.num===nx)return 1;
     if((v.gimT||0)<t){v.gimT=t+.8;floatText(v.x,v.y+2.4,v.z,nx+'번 룬부터!','blk')}
     if(o===me&&me.hp>0&&(RAID.zapT||0)<t){RAID.zapT=t+1.2;lineFx(v.x,v.y+2.4,v.z,me.x,me.y+1.3,me.z,0xffe060,2,.3);applyHit(me,v,{dmg:8,stun:.35,kb:6,fx:0xffe060},v.x,v.z);sfx('snipe',.7)}
@@ -2032,6 +2040,33 @@ const MACT={
     K(f,c){lockAct(f,1.2,'dashpunch',0,0,.55);ringFx(f.x,f.y+.05,f.z,0xff3030,.9,true);sfx('whoosh',1.3);
       after(f,.55,()=>{if(f.local){f.dashT=.4;fwd(f,15)}});strike(f,.55,.4,{range:2.2,arc:1.4,H:{dmg:mdmg(f,1.3),stun:.5,kb:9,up:3,fx:0xe0e6f0}})}
   },
+  assassin:{
+    J(f,c){lockAct(f,.6,'stab0',0,0,.2);strike(f,.2,.1,{range:2.2,arc:1.2,H:{dmg:mdmg(f),stun:.3,kb:3,fx:0x9a6aff}});after(f,.2,()=>{arcFx(f.x,f.y+1.1,f.z,f.face,'w',0x9a6aff);sfx('slash',1.3)})},
+    K(f,c){const dx=c.ax-c.x,dz=c.az-c.z,l=Math.hypot(dx,dz)||1,P=clearNear(c.ax+dx/l*1.7,c.az+dz/l*1.7),py=Math.max(0,groundAt(P[0],P[1],c.ay+1));
+      lockAct(f,1.05,'roar',0,0,.5);burst(f.x,f.y+1,f.z,24,0x2a2438,4,{dust:true,up:2,life:1,fy:f.y});markZone(P[0],py,P[1],1.4,0x9a6aff,.5);sfx('whoosh',.6);
+      after(f,.5,()=>{burst(f.x,f.y+1,f.z,20,0x9a6aff,4,{fy:f.y});if(f.local){f.x=P[0];f.z=P[1];f.y=py;f.vx=f.vz=0;f.face=Math.atan2(c.ax-P[0],c.az-P[1])}burst(P[0],py+1,P[1],24,0x9a6aff,5,{fy:py});sfx('magic',.9)});
+      strike(f,.78,.12,{range:2.3,arc:1.6,H:{dmg:mdmg(f,1.3),stun:.45,kb:5,fx:0x9a6aff}});after(f,.78,()=>{arcFx(f.x,f.y+1.1,f.z,f.face,'w',0x9a6aff,.3);sfx('slash',1.1)})}
+  },
+  sniper:{
+    J(f,c){const A=AIM(c);lockAct(f,1.45,'aim',0,1,1.15);
+      for(let i=0;i<11;i++)after(f,i*.1,()=>{const o=tipPos(f);lineFx(o.x,o.y,o.z,A.x,A.y,A.z,0xff2020,i>7?1.1:.45,.12)});
+      ringFx(A.x,Math.max(0,groundAt(A.x,A.z,A.y))+.05,A.z,0xff2020,.5,true);sfx('pick',.5);
+      after(f,1.15,()=>{const o=muzzle(f,0xff6060,8);fireAt(f,A,70,{kind:'snipe',r:.32,life:.5,H:{dmg:mdmg(f),stun:.5,kb:8,fx:0xff6060}},0,0,o);sfx('snipe',.9)})}
+  },
+  slime:{
+    J(f,c){lockAct(f,.95,'slam',0,0,.6);if(f.local){f.vy=6;f.y+=.02;f.grounded=false}markZone(f.x,f.y,f.z,1.6*f.H.sc,0x7aff6a,.6);
+      after(f,.6,()=>{explode(f,f.x,f.y,f.z,1.6*f.H.sc,{dmg:mdmg(f),stun:.35,kb:5,up:3,fx:0x9aff7a},0x7aff6a)})}
+  },
+  slimeS:{J(f,c){return MACT.slime.J(f,c)}},
+  wraith:{
+    J(f,c){lockAct(f,.8,'slash0',0,0,.35);ringFx(f.x,f.y+.05,f.z,0x9ad8ff,.5,true);strike(f,.35,.12,{range:2.5,arc:1.4,H:{dmg:mdmg(f),stun:.35,kb:4,slow:.6,slowT:1.2,fx:0x9ad8ff}});after(f,.35,()=>{arcFx(f.x,f.y+1.1,f.z,f.face,'w',0x9ad8ff);sfx('freeze',.8)})}
+  },
+  drummer:{
+    J(f,c){lockAct(f,1,'roar',0,0,.5);ringFx(f.x,f.y+.1,f.z,0xff5a3a,2,true);sfx('bell',.6);
+      after(f,.5,()=>{ringFx(f.x,f.y+.1,f.z,0xff3030,4,true);shake=Math.max(shake,.08);for(const m of mons){if(m===f||m.hp<=0||m.H.obj||Math.hypot(m.x-f.x,m.z-f.z)>9)continue;
+        if(f.local)m.rage=Math.max(m.rage,3.5);burst(m.x,m.y+1.2*m.H.sc,m.z,12,0xff3030,4,{up:3,fy:m.y})}sfx('ult',.5)})},
+    K(f,c){lockAct(f,.9,'throw',0,1,.45);after(f,.45,()=>{const o=tipPos(f);fireAt(f,AIM(c),16,{kind:'rock',r:.35,life:1.2,H:{dmg:mdmg(f),stun:.25,kb:3}},0,.05,o);sfx('whoosh',1.2)})}
+  },
   golemKing:{
     J(f,c){lockAct(f,1.15,'punch2',0,0,.6);ringFx(f.x,f.y+.05,f.z,0xff3030,1.1,true);strike(f,.6,.15,{range:4.4,arc:2.2,H:{dmg:mdmg(f),stun:.5,kb:12,up:5,fx:0x40e0ff}});after(f,.6,()=>{sfx('whoosh',2);shake=Math.max(shake,.3)})},
     K(f,c){const P=groundPt(c,12);lockAct(f,1.5,'slam',0,0,.9);if(f.local){f.vy=9;f.y+=.02;f.grounded=false}markZone(P.x,P.y,P.z,4.2,0xff3030,.9);
@@ -2353,6 +2388,7 @@ function monAI(m,dt){
   const inp={mx:0,mz:0,J:false,Jh:false,K:false,L:false,U:false,d:false,j:false};
   if(m.hp<=0||m.H.obj)return inp;
   m.atkCd-=dt;m.retT-=dt;
+  if(m.H.kind==='wraith'){m.phT=(m.phT??rnd(1.5,3))-dt;if(m.phT<=0){m.phase=!m.phase;m.phT=m.phase?2.2:3;ringFx(m.x,m.y+1,m.z,0x9ad8ff,1);sfx('whoosh',.5)}m.invisT=m.phase?m.phT:0}
   if(!m.tgt||m.tgt.hp<=0||m.retT<=0){m.tgt=nearestEnemy(m);m.retT=rnd(1.5,3)}
   const t=m.tgt;if(!t)return inp;
   const H=m.H,dx=t.x-m.x,dz=t.z-m.z,d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d,reach=.45*(H.sc+t.H.sc);
@@ -2387,6 +2423,10 @@ function monAI(m,dt){
       else if(dd<H.range&&facing)k=Math.random()<.65?'J':'K';
       else if(d<16&&los&&facing)k=Math.random()<.55?'L':'K';
     }else if(H.kind==='bomber'){if(dd<1.6)k='J'}
+    else if(H.kind==='assassin'){if(dd<H.range&&facing)k='J';else if(d>4.5&&d<15&&los&&simT>(m.blinkCd||0)){k='K';m.blinkCd=simT+rnd(5,7)}}
+    else if(H.kind==='wraith'){if(!(m.invisT>0)&&dd<H.range&&facing)k='J'}
+    else if(H.kind==='drummer'){const near=mons.some(o=>o!==m&&o.hp>0&&!o.H.obj&&!(o.rage>0)&&Math.hypot(o.x-m.x,o.z-m.z)<9);
+      if(near&&simT>(m.drumCd||0)){k='J';m.drumCd=simT+7}else if(d<H.range&&los&&facing)k='K'}
     else if(H.kind==='wolf'){if(dd<H.range&&facing)k='J';else if(dd>3&&dd<7.5&&facing&&los&&Math.random()<.5)k='K'}
     else if(H.kind==='knight'){if(dd<H.range&&facing)k='J';else if(dd>3.5&&dd<10&&facing&&los&&Math.random()<.4)k='K'}
     else if(H.kind==='shaman'){
@@ -2458,6 +2498,7 @@ function monDie(m){
   burst(m.x,m.y+1.2*m.H.sc,m.z,40,m.H.acc,9,{life:1.2,fy:m.y});ringFx(m.x,m.y+1.2*m.H.sc,m.z,0xff4d6d,1.4*m.H.sc);sfx('heavy');hitstop=Math.max(hitstop,.08);
   if(m.H.boss){slowT=1.3;screenFlash(.6,'#ffd080');shake=1.2}
   reward(m);
+  if(m.H.split&&m.local&&mode==='raid'&&RAID.ph==='fight'){for(const s_ of [-1,1]){const p=clearNear(m.x+s_*1.3,m.z+s_*.4);const c=spawnMon(m.H.split,p[0],p[1]);c.atkCd=rnd(.8,1.4)}floatText(m.x,m.y+2.4,m.z,'분열!','blk')}
 }
 function reward(m){
   if(m.rewarded)return;m.rewarded=true;RAID.kills++;
@@ -2837,7 +2878,7 @@ function netSend(dt){
     d.rdy=RAID.ready;
     if(net.host){
       d.rd=[RAID.room,RPH.indexOf(RAID.ph),RAID.runNo,RAID.win?1:0,RSEED];
-      d.mo=mons.map(m=>[m.id,MONK.indexOf(m.type),r2(m.x),r2(m.y),r2(m.z),r2(m.face),r2(m.hp),m.mhp,(m.stun>0?1:0)|(!m.grounded?2:0)|(m.rage>0?4:0)|(m.elite?8:0)]);
+      d.mo=mons.map(m=>[m.id,MONK.indexOf(m.type),r2(m.x),r2(m.y),r2(m.z),r2(m.face),r2(m.hp),m.mhp,(m.stun>0?1:0)|(!m.grounded?2:0)|(m.rage>0?4:0)|(m.elite?8:0)|(m.invisT>0?16:0)]);
       d.mev=net.mev;
     }else d.hit=net.mh;
   }
@@ -2927,7 +2968,7 @@ function syncMons(list){
     const hp=num(a[6]);
     if(hp<m.hp-.4){const dd=m.hp-hp,shown=dd-(m.pend||0);m.pend=Math.max(0,(m.pend||0)-dd);if(shown>.5)hitFx(m,shown)}
     m.hp=hp;
-    const fl=num(a[8]);m.stun=fl&1?1:0;m.airR=!!(fl&2);m.rage=fl&4?1:0;if(fl&8&&!m.elite)makeElite(m);
+    const fl=num(a[8]);m.stun=fl&1?1:0;m.airR=!!(fl&2);m.rage=fl&4?1:0;if(fl&8&&!m.elite)makeElite(m);m.invisT=fl&16?1:0;
     if(hp<=0&&!m.rewarded&&m.H.obj==='barrel'){m.dead=true;reward(m);barrelBoom(m);m.rig.g.visible=false}
     if(hp<=0&&!m.rewarded){m.koT=0;m.dead=true;burst(m.x,m.y+1.2*m.H.sc,m.z,40,m.H.acc,9,{life:1.2,fy:m.y});sfx('heavy');if(m.H.boss){slowT=1.3;screenFlash(.6,'#ffd080')}reward(m)}
   }
@@ -3360,7 +3401,7 @@ function sim(dt){
 }
 function combatStep(dt){stepTimers(dt);stepProjs(dt);stepStrikes(dt);stepZones(dt)}
 
-if(location.hostname==='localhost')window.__oh={TEST,applyHit,monDie,lightState,get simT(){return simT},GA,gPull,gEquip,swapHero,RAR,get HEROES(){return HEROES},get ROOMS(){return ROOMS},genRaid,get SHOP(){return SHOP_AFTER},setBrain:lv=>{brainMe=mkBrain(lv)},get me(){return me},get op(){return op},get mons(){return mons},M,RAID,get mode(){return mode},doAction:k=>doAction(me,k),setUlt:v=>{me.ult=v},net,look:(y,p)=>{camYaw=y;camPitch=p},get aimHit(){return aimHit},solidAt,groundAt,buildMap,startTrain,startRaid:()=>beginRaid(false),enterRoom,
+if(location.hostname==='localhost')window.__oh={TEST,applyHit,monDie,spawnMon,lightState,get simT(){return simT},GA,gPull,gEquip,swapHero,RAR,get HEROES(){return HEROES},get ROOMS(){return ROOMS},genRaid,get SHOP(){return SHOP_AFTER},setBrain:lv=>{brainMe=mkBrain(lv)},get me(){return me},get op(){return op},get mons(){return mons},M,RAID,get mode(){return mode},doAction:k=>doAction(me,k),setUlt:v=>{me.ult=v},net,look:(y,p)=>{camYaw=y;camPitch=p},get aimHit(){return aimHit},solidAt,groundAt,buildMap,startTrain,startRaid:()=>beginRaid(false),enterRoom,
   killAll:()=>{for(const m of mons)if(m.local&&m.hp>0){m.hp=0;monDie(m)}},get curMap(){return curMap},buyItem,grantTrait:()=>grantTrait(me),TRAITS,setTraits:a=>{me.traits=a.slice();recalc(me)},addItem:(t,x,z)=>addItem(++itemSeq,t,x,z),get items(){return items},E};
 buildMap('colo');renderHeroes();demoSetup();
 requestAnimationFrame(frame);
