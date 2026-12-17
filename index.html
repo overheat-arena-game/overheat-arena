@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>오버히트 아레나</title>
-<meta name="claude:search" content="A third-person 3D hero action game in the browser with six heroes (pistol, shotgun, gauntlets, katana, greatsword, magic staff), mouse aiming and stamina-limited skills plus ultimates. Modes: 1v1 vs AI or a friend online on three maps (a colosseum with cover and high ground, an open flat field, and a trap zone with trampolines, bottomless pits and fire jets); a training ground with practice dummies and a DPS meter; and a co-op raid (solo or with a friend) through sixteen randomly generated monster rooms with three bosses, where kills give XP to level up HP and attack and unlock locked skills, and coins buy healing, weapon and armor upgrades at a shop between rooms.">
+<meta name="claude:search" content="A third-person 3D hero action game in the browser with six heroes (pistol, shotgun, gauntlets, katana, greatsword, magic staff), mouse aiming and stamina-limited skills plus ultimates. Modes: 1v1 vs AI or a friend online on three maps (a colosseum with cover and high ground, an open flat field, and a trap zone with trampolines, bottomless pits and fire jets); a training ground with practice dummies and a DPS meter; and a co-op raid (solo or with a friend) through twenty-four randomly generated monster rooms with four boss fights, where kills give XP to level up HP and attack and unlock locked skills, and coins buy healing, weapon and armor upgrades at a shop between rooms.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -292,7 +292,7 @@ body.touch #trainP{top:auto;bottom:250px}
     <div class="note" id="onNote">온라인 연결 확인 중…</div>
     <div class="keys" id="keysHelp"></div>
     <button class="big b-dark" id="bKeys" type="button" style="max-width:340px;margin:8px auto 0">⌨ 키 설정 (키 바꾸기)</button>
-    <p class="note"><b>훈련장</b>: 허수아비를 때리며 조작·스킬·피해량(DPS)을 익혀요. <b>레이드</b>: 혼자 또는 친구와 16개의 방을 돌파. 판마다 방·맵·몬스터 조합과 방 효과(정예·황금·증원·축복·떼거리·광란)가 무작위로 바뀌어요. 몬스터를 잡아 경험치로 레벨업(체력·공격력↑, 잠긴 스킬 해금)하고, 코인으로 상점에서 회복·무기·방어구를 사요. 5·10·16번째 방엔 보스가 기다리고, 보스를 잡으면 무작위 특성을 하나 얻어요. 운이 좋으면 화염 부여·흡혈 같은 희귀 특성, 아니면 평범한 특성이에요.</p>
+    <p class="note"><b>훈련장</b>: 허수아비를 때리며 조작·스킬·피해량(DPS)을 익혀요. <b>레이드</b>: 혼자 또는 친구와 24개의 방을 돌파. 판마다 방·맵·몬스터 조합과 방 효과(정예·황금·증원·축복·떼거리·광란)가 무작위로 바뀌어요. 몬스터를 잡아 경험치로 레벨업(체력·공격력↑, 잠긴 스킬 해금)하고, 코인으로 상점에서 회복·무기·방어구를 사요. 5·11·17·24번째 방엔 보스가(17번째엔 두 보스가 함께) 기다리고, 보스를 잡으면 무작위 특성을 하나 얻어요. 운이 좋으면 화염 부여·흡혈 같은 희귀 특성, 아니면 평범한 특성이에요.</p>
   </div>
 </div>
 
@@ -472,28 +472,27 @@ const RMK=Object.keys(RMOD);
 let ROOMS=[],SHOP_AFTER=new Set(),RSEED=0;
 function genRaid(seed){
   const R=srng(seed),pick=a=>a[Math.floor(R()*a.length)];
-  const mids=R()<.5?['golemKing','witch']:['witch','golemKing'],bosses=[...mids,'boss'];
+  const mids=R()<.5?['golemKing','witch']:['witch','golemKing'],bosses=[[mids[0]],[mids[1]],['golemKing','witch'],['boss']],BK=[1,1.1,.85,1.25];
   const rooms=[],shop=new Set();let lastMod=null;
-  [4,4,5].forEach((n,a)=>{
+  [4,5,5,6].forEach((n,a)=>{
     for(let k=0;k<n;k++){
-      const lv=rooms.length,pool=MTIER.slice(0,lv<2?1:lv<7?2:3).flat();
+      const lv=rooms.length,pool=MTIER.slice(0,lv<2?1:lv<8?2:3).flat();
       let mod=lv>0&&R()<.55?pick(RMK):null;if(mod===lastMod)mod=null;lastMod=mod;
-      let bud=2.8+lv*.62+R()*1.4;if(mod==='swarm')bud*=1.6;
+      let bud=2.8+Math.min(lv,18)*.55+R()*1.4;if(mod==='swarm')bud*=1.6;
       const cnt={};let main='grunt',g=0;
       while(bud>.7&&g++<60){const t=mod==='swarm'&&R()<.7?pick(['grunt','wolf','bomber']):pick(pool);if(MCOST[t]>bud+.3)continue;cnt[t]=(cnt[t]||0)+1;bud-=MCOST[t];if(!cnt[main]||cnt[t]>cnt[main])main=t}
       const map=pick(lv===0?['flat','colo','plaza']:['colo','flat','trap','plaza','ruins']);
       rooms.push({n:(mod?'['+RMOD[mod].n+'] ':'')+MNAME[main]+'의 '+MAPN[map],map,m:Object.entries(cnt),mod});
-      if(k===1||k===n-1&&a===2)shop.add(lv);
+      if(k===1||k===n-1&&n>=5)shop.add(lv);
     }
-    const b=bosses[a];
-    rooms.push({n:MONS[b].n+'의 '+(a===2?'옥좌':MAPN[pick(['plaza','ruins','colo'])]),map:a===2?pick(['colo','plaza','flat']):pick(['plaza','ruins','colo']),m:[[b,1]]});
-    if(a<2)shop.add(rooms.length-1);
+    const b=bosses[a],last=a===3,map=last?pick(['colo','plaza','flat']):pick(['plaza','ruins','colo']);
+    rooms.push({n:b.length>1?'두 보스의 '+MAPN[map]:MONS[b[0]].n+'의 '+(last?'옥좌':MAPN[map]),map,m:b.map(t=>[t,1]),bossK:BK[a]});
+    if(!last)shop.add(rooms.length-1);
   });
-  for(const r of rooms)if(r.m[0][0]!=='boss'&&MONS[r.m[0][0]].boss&&!r.n.includes(MAPN[r.map]))r.n=MONS[r.m[0][0]].n+'의 '+MAPN[r.map];
   ROOMS=rooms;SHOP_AFTER=shop;RSEED=seed;
 }
 genRaid(1)
-const XPN=[25,60,110,180,270,380,500,640,800,980,1180,1400,1650,1950,2300,2700];
+const XPN=[25,60,110,180,270,380,500,640,800,980,1180,1400,1650,1950,2300,2700,3150,3650,4200,4800];
 /* boss rewards: one random trait each */
 const TRAITS=[
   {id:'fire',n:'화염 부여',d:'공격이 적을 불태워 2초간 지속 피해',c:'#ff8a3a'},
@@ -2143,7 +2142,8 @@ function spawnMon(type,x,z,id){
   const H=MONS[type],m=newF(H,0xff4058);
   m.isMon=true;m.type=type;m.id=id??++RAID.monSeq;
   const duo=net.on&&mode==='raid';
-  m.mhp=m.hp=Math.round(H.hp*(H.boss?1:(1+.09*RAID.room)*(curMod()==='swarm'?.6:1))*(duo?1.6:1));m.atkM=H.boss?1:1+.06*RAID.room;
+  const bk=(ROOMS[RAID.room]&&ROOMS[RAID.room].bossK)||1;
+  m.mhp=m.hp=Math.round(H.hp*(H.boss?bk:(1+.07*RAID.room)*(curMod()==='swarm'?.6:1))*(duo?1.6:1));m.atkM=H.boss?Math.max(1,bk):1+.045*RAID.room;
   m.local=raidAuth();m.x=x;m.z=z;m.y=Math.max(0,groundAt(x,z,5));m.face=PI;m.turnRate=H.turn||5;m.atkCd=rnd(1,2);m.strafe=Math.random()<.5?1:-1;m.aimP=chest(me);m.retT=0;
   m.rig.ring.material.opacity=.4;
   mkBar(m,H.boss?0xff6a2a:0xff4058);
@@ -2161,7 +2161,7 @@ function makeElite(m){
 }
 function spawnRoom(list,wave){
   const made=[];
-  for(const [type,n] of list)for(let k=0;k<n;k++){const p=MONS[type].boss?clearNear(0,10*AR/17.2):spawnPt();made.push(spawnMon(type,p[0],p[1]))}
+  for(const [type,n] of list)for(let k=0;k<n;k++){const nb=made.filter(m=>m.H.boss).length,p=MONS[type].boss?clearNear(list.length>1?(nb?6:-6)*AR/17.2:0,10*AR/17.2):spawnPt();made.push(spawnMon(type,p[0],p[1]))}
   if(!wave&&curMod()==='elite'){const c=made.filter(m=>!m.H.boss);for(let i=0;i<Math.min(c.length,1+(RAID.room>7?1:0));i++)makeElite(c.splice(Math.floor(Math.random()*c.length),1)[0])}
 }
 function monDie(m){
