@@ -469,7 +469,7 @@ HEROES.push(
   {id:'morg',n:'모르그',role:'지팡이 · 네크로맨서',col:0x26262c,css:'#8aff6a',acc:0x6aff4a,hair:0x1a1a1a,eye:0x8aff6a,skin:0xb8c0b0,hp:95,spd:6.2,w:'staff',head:'skull',ic:'skull',sc:1,ranged:true,pref:9,bR:14,uR:8,stats:[3,2,4,4],
    sk:{J:{n:'영혼탄',d:'맞히면 체력 2 흡수. 7',cost:6,cd:.55},K:{n:'해골 소환',d:'8초간 싸우는 해골 병사 2마리 (최대 3, 한 대에 3.5)',cost:35,cd:9},L:{n:'시체 폭발',d:'내 해골을 모두 터뜨려요. 각각 범위 11 (없으면 조준한 곳에 8)',cost:25,cd:5},U:{n:'망자의 군단',d:'9초간 해골 기사 4마리 소환 (한 대에 6)'}}},
   {id:'leon',n:'레온',role:'망치 · 성기사',col:0xe8e0c8,css:'#ffe680',acc:0xffd040,hair:0xc8a050,hp:160,spd:6.4,w:'hammer',head:'helm',ic:'shield',sc:1.1,pref:2.4,bR:2.8,uR:12,stats:[4,2,4,3],
-   sk:{J:{n:'성스러운 망치',d:'13 · 19, 막타에 띄움',cost:5,cd:.45},K:{n:'신성 방패',d:'보호막 + 체력 20 회복 (레이드에선 가까운 동료도)',cost:35,cd:10},L:{n:'심판의 빛',d:'조준한 곳(최대 12m)에 빛기둥. 18 + 기절',cost:35,cd:7},U:{n:'천상의 축복',d:'체력 40 회복 + 6초간 공격력 1.4배·받는 피해 30%↓'}}},
+   sk:{J:{n:'성스러운 망치',d:'13 · 19, 막타에 띄움',cost:5,cd:.45},K:{n:'신성 돌격',d:'방패를 들고 앞으로 돌진(8 + 기절) + 보호막·체력 20 회복 (레이드에선 가까운 동료도)',cost:35,cd:8},L:{n:'심판의 빛',d:'조준한 곳(최대 12m)에 빛기둥. 18 + 기절',cost:35,cd:7},U:{n:'천상의 축복',d:'체력 40 회복 + 6초간 공격력 1.4배·받는 피해 30%↓'}}},
   {id:'varg',n:'바르그',role:'쌍도끼 · 광전사',col:0x6a3a2a,css:'#ff4a3a',acc:0xc0c0c8,hair:0xd06a2a,hp:140,spd:6.8,w:'axes',head:'horns',sc:1.1,pref:2,bR:2.4,uR:3.2,stats:[4,4,4,1],
    sk:{J:{n:'도끼 난무',d:'7 · 7 · 7 · 15, 빠른 4연타',cost:4,cd:.25},K:{n:'도약 찍기',d:'조준한 곳(최대 9m)으로 뛰어 내려찍기. 16',cost:30,cd:5},L:{n:'피의 갈망',d:'체력 12%를 바쳐 4초간 공격력 1.4배',cost:25,cd:10},U:{n:'회전 폭풍',d:'3초간 돌면서 움직이며 0.3초마다 5'}}}
 );
@@ -1922,7 +1922,9 @@ Object.assign(ACT,{
     J(f,c){const n=c.c%2,big=n===1;lockAct(f,big?.62:.44,big?'overhead':'gs0',.4,0,big?.26:.18);f.armor=big?.62:0;fwd(f,2.8);
       strike(f,big?.26:.18,.12,{range:2.7,arc:1.3,H:big?{dmg:19,stun:.6,kb:8,up:5,fx:0xffe680}:{dmg:13,stun:.4,kb:4,fx:0xffe680}});
       after(f,big?.26:.18,()=>{arcFx(f.x,f.y+1.1,f.z,f.face,'g',0xffe680,big?-.3:.2);sfx(big?'boom':'whoosh',1.6)})},
-    K(f,c){lockAct(f,.4,'raise',.3,0,.15);after(f,.15,()=>{for(const a of alliesOf(f)){if(!a||a.hp<=0||Math.hypot(a.x-f.x,a.z-f.z)>7)continue;if(a.local){a.buff.sh=Math.max(a.buff.sh,5);a.hp=Math.min(a.mhp,a.hp+20)}floatText(a.x,a.y+2.6,a.z,'+20','info');ringFx(a.x,a.y+1,a.z,0xffd23f,1)}sfx('shield')})},
+    K(f,c){lockAct(f,.5,'dashpunch',0,0,.05);f.armor=.4;if(f.local){f.dashT=.26;fwd(f,20)}sfx('dash');
+      strike(f,0,.3,{shape:'circle',seg:dashSeg(c,5.2),range:1.4,H:{dmg:8,stun:.6,kb:5,up:3,fx:0xffe680},onHit:v=>{if(f.local&&isPvP()){f.dashT=0;f.vx*=.1;f.vz*=.1}}});
+      after(f,.15,()=>{for(const a of alliesOf(f)){if(!a||a.hp<=0||Math.hypot(a.x-f.x,a.z-f.z)>7)continue;if(a.local){a.buff.sh=Math.max(a.buff.sh,5);a.hp=Math.min(a.mhp,a.hp+20)}floatText(a.x,a.y+2.6,a.z,'+20','info');ringFx(a.x,a.y+1,a.z,0xffd23f,1)}sfx('shield')})},
     L(f,c){lockAct(f,.5,'raise',.4,1,.2);const P=groundPt(c,12);markZone(P.x,P.y,P.z,2.5,0xffe680,.5);
       after(f,.5,()=>{const g=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,16,24,1,true),basic(0xfff2a0,{opacity:.35,side:THREE.DoubleSide}));g.position.set(P.x,P.y+8,P.z);scene.add(g);setTimeout(()=>scene.remove(g),350);
         explode(f,P.x,P.y,P.z,2.5,{dmg:18,stun:.9,kb:4,up:5,fx:0xffe680},0xffe680)},false)},
@@ -2335,7 +2337,7 @@ function aiSkill(f,o,d,los,aimed){
     case 'seol':if(d<14&&zones.filter(z=>z.kind==='turret'&&z.o===f).length<2)return 'K';if(d<3.5&&lvl)return 'L';break;
     case 'arche':if(d>3&&d<16&&los&&aimed)return 'L';break;
     case 'morg':{const mn=zones.filter(z=>z.kind==='minion'&&z.o===f);if(mn.length<2)return 'K';if(mn.some(z=>Math.hypot(z.x-o.x,z.z-o.z)<2.5))return 'L';break}
-    case 'leon':if(f.hp<f.mhp*.6&&f.buff.sh<=0)return 'K';if(d>2&&d<12&&los&&aimed)return 'L';break;
+    case 'leon':if((f.hp<f.mhp*.6&&f.buff.sh<=0)||(d>3&&d<6.5&&los&&lvl))return 'K';if(d>2&&d<12&&los&&aimed)return 'L';break;
     case 'varg':if(d>3.5&&d<9&&los&&lvl)return 'K';if(f.hp>f.mhp*.5&&d<4&&!(f.rage>0))return 'L';break;
     case 'novice':if(d>2.5&&d<6&&los&&lvl)return 'K';break;
     case 'ose':if((f.souls||0)>=3&&f.hp<f.mhp*.75)return 'K';if(d>3.5&&d<11&&los&&aimed)return 'L';break;
