@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>오버히트 아레나</title>
-<meta name="claude:search" content="A third-person 3D hero action game in the browser with six heroes (pistol, shotgun, gauntlets, katana, greatsword, magic staff), mouse aiming and stamina-limited skills plus ultimates. Modes: 1v1 vs AI or a friend online on three maps (a colosseum with cover and high ground, an open flat field, and a trap zone with trampolines, bottomless pits and fire jets); a training ground with practice dummies and a DPS meter; and a co-op raid (solo or with a friend) through seven monster rooms ending in a boss, where kills give XP to level up HP and attack and unlock locked skills, and coins buy healing, weapon and armor upgrades at a shop between rooms.">
+<meta name="claude:search" content="A third-person 3D hero action game in the browser with six heroes (pistol, shotgun, gauntlets, katana, greatsword, magic staff), mouse aiming and stamina-limited skills plus ultimates. Modes: 1v1 vs AI or a friend online on three maps (a colosseum with cover and high ground, an open flat field, and a trap zone with trampolines, bottomless pits and fire jets); a training ground with practice dummies and a DPS meter; and a co-op raid (solo or with a friend) through sixteen randomly generated monster rooms with three bosses, where kills give XP to level up HP and attack and unlock locked skills, and coins buy healing, weapon and armor upgrades at a shop between rooms.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -292,7 +292,7 @@ body.touch #trainP{top:auto;bottom:250px}
     <div class="note" id="onNote">온라인 연결 확인 중…</div>
     <div class="keys" id="keysHelp"></div>
     <button class="big b-dark" id="bKeys" type="button" style="max-width:340px;margin:8px auto 0">⌨ 키 설정 (키 바꾸기)</button>
-    <p class="note"><b>훈련장</b>: 허수아비를 때리며 조작·스킬·피해량(DPS)을 익혀요. <b>레이드</b>: 혼자 또는 친구와 12개의 방을 돌파. 몬스터를 잡아 경험치로 레벨업(체력·공격력↑, 잠긴 스킬 해금)하고, 코인으로 상점에서 회복·무기·방어구를 사요. 4·8·12번째 방엔 보스가 기다리고, 보스를 잡으면 무작위 특성을 하나 얻어요. 운이 좋으면 화염 부여·흡혈 같은 희귀 특성, 아니면 평범한 특성이에요.</p>
+    <p class="note"><b>훈련장</b>: 허수아비를 때리며 조작·스킬·피해량(DPS)을 익혀요. <b>레이드</b>: 혼자 또는 친구와 16개의 방을 돌파. 판마다 방·맵·몬스터 조합과 방 효과(정예·황금·증원·축복·떼거리·광란)가 무작위로 바뀌어요. 몬스터를 잡아 경험치로 레벨업(체력·공격력↑, 잠긴 스킬 해금)하고, 코인으로 상점에서 회복·무기·방어구를 사요. 5·10·16번째 방엔 보스가 기다리고, 보스를 잡으면 무작위 특성을 하나 얻어요. 운이 좋으면 화염 부여·흡혈 같은 희귀 특성, 아니면 평범한 특성이에요.</p>
   </div>
 </div>
 
@@ -430,14 +430,14 @@ const MONS={
   archer:{id:'archer',n:'고블린 석궁병',kind:'ranged',ranged:true,skin:0x6aa040,col:0x6a4a2a,acc:0x9fff60,hair:0,eye:0xffe040,head:'ears',w:'pistol',sc:.85,hp:32,spd:4.4,dmg:7,range:14,cd:2.2,xp:12,coin:4},
   caster:{id:'caster',n:'불꽃 마도사',kind:'caster',ranged:true,skin:0xb03a2a,col:0x4a1a5a,acc:0xff7a2a,hair:0,eye:0xffd040,head:'hood',w:'staff',sc:.92,hp:40,spd:4.2,dmg:11,range:13,cd:3.2,xp:16,coin:5},
   brute:{id:'brute',n:'바위 골렘',kind:'slam',skin:0x7a7a86,col:0x5a5a66,acc:0x40e0ff,hair:0,eye:0x40e0ff,head:'none',w:'fist',sc:1.5,hp:150,spd:3.6,dmg:13,range:2.9,cd:2.4,xp:32,coin:12,stunR:.6,kbR:.5,turn:3.5},
-  boss:{id:'boss',n:'화염 군주',kind:'boss',boss:true,skin:0x6a1a12,col:0x2a1a1a,acc:0xff8a20,hair:0,eye:0xffd040,head:'horns',w:'greatsword',sc:2.1,hp:950,spd:4.2,dmg:17,range:4.8,cd:1.9,xp:0,coin:0,stunR:0,kbR:.1,turn:2.6,sum:'grunt',rageC:0xff3030},
+  boss:{id:'boss',n:'화염 군주',kind:'boss',boss:true,skin:0x6a1a12,col:0x2a1a1a,acc:0xff8a20,hair:0,eye:0xffd040,head:'horns',w:'greatsword',sc:2.1,hp:950,spd:4.2,dmg:17,range:4.8,cd:1.9,xp:0,coin:0,stunR:0,kbR:.1,turn:2.6,sum:'grunt',sumR:'caster',rageC:0xff3030},
   wolf:{id:'wolf',n:'잿빛 늑대인간',kind:'wolf',skin:0x8a8a90,col:0x4a4a52,acc:0xd0d0e0,hair:0,eye:0xffd040,head:'ears',w:'fist',sc:.82,hp:34,spd:7.4,dmg:6,range:2,cd:1.2,xp:9,coin:3},
   bomber:{id:'bomber',n:'폭탄 고블린',kind:'bomber',skin:0x7ab040,col:0x8a3a1a,acc:0xff8a20,hair:0,eye:0xff3020,head:'ears',w:'fist',sc:.75,hp:26,spd:6.4,dmg:20,range:2.2,cd:2.5,xp:10,coin:4},
   shaman:{id:'shaman',n:'고블린 주술사',kind:'shaman',ranged:true,skin:0x5a8a4a,col:0x2a4a2a,acc:0x6dff8a,hair:0,eye:0xffff60,head:'hood',w:'staff',sc:.9,hp:48,spd:4,dmg:8,range:13,cd:2.4,xp:18,coin:6},
   frost:{id:'frost',n:'서리 정령',kind:'ranged',ranged:true,skin:0x9fc8ff,col:0x2a3a6a,acc:0x9fe8ff,hair:0,eye:0xffffff,head:'hood',w:'staff',sc:.9,hp:38,spd:4.4,dmg:8,range:14,cd:2.3,xp:15,coin:5},
   knight:{id:'knight',n:'방패 기사',kind:'knight',guard:.35,skin:0xb0b8c8,col:0x5a6478,acc:0xe0e6f0,hair:0,eye:0xff5040,head:'horns',w:'katana',sc:1.12,hp:95,spd:4.6,dmg:11,range:2.6,cd:1.8,xp:24,coin:9,stunR:.7,kbR:.6},
-  golemKing:{id:'golemKing',n:'바위 거인 왕',kind:'boss',boss:true,skin:0x7a7a86,col:0x4a4a56,acc:0x40e0ff,hair:0,eye:0x40e0ff,head:'horns',w:'fist',sc:2.3,hp:650,spd:3.8,dmg:14,range:4.4,cd:2,xp:0,coin:0,stunR:0,kbR:.1,turn:2.4,sum:'wolf',rageC:0x40e0ff},
-  witch:{id:'witch',n:'서리 마녀',kind:'boss',boss:true,ranged:true,skin:0xd0e8ff,col:0x1a2a5a,acc:0x9fe8ff,hair:0,eye:0x9fe8ff,head:'hood',w:'staff',sc:1.7,hp:700,spd:4.6,dmg:13,range:16,cd:1.7,xp:0,coin:0,stunR:0,kbR:.15,turn:3.2,sum:'frost',rageC:0x9fe8ff}
+  golemKing:{id:'golemKing',n:'바위 거인 왕',kind:'boss',boss:true,skin:0x7a7a86,col:0x4a4a56,acc:0x40e0ff,hair:0,eye:0x40e0ff,head:'horns',w:'fist',sc:2.3,hp:650,spd:3.8,dmg:14,range:4.4,cd:2,xp:0,coin:0,stunR:0,kbR:.1,turn:2.4,sum:'wolf',sumR:'archer',rageC:0x40e0ff},
+  witch:{id:'witch',n:'서리 마녀',kind:'boss',boss:true,ranged:true,skin:0xd0e8ff,col:0x1a2a5a,acc:0x9fe8ff,hair:0,eye:0x9fe8ff,head:'hood',w:'staff',sc:1.7,hp:700,spd:4.6,dmg:13,range:16,cd:1.7,xp:0,coin:0,stunR:0,kbR:.15,turn:3.2,sum:'wolf',sumR:'frost',rageC:0x9fe8ff}
 };
 const MONK=Object.keys(MONS);
 const DUMMY={id:'dummy',n:'허수아비',kind:'dummy',skin:0xd8b070,col:0xb08850,acc:0xc03030,hair:0,eye:0x2a1a10,head:'none',w:'fist',sc:1.05,hp:400,spd:2.6};
@@ -453,22 +453,47 @@ const DIFF=[
 ];
 /* how much worse the AI aims with each hero: ranged heroes were too accurate */
 const AIM_K={ray:1.5,vex:1.2,titan:1,yuki:1,bron:1,luna:3.2,kai:1.7,sera:2,mia:1.6};
-const ROOMS=[
-  {n:'해골 초소',map:'flat',m:[['grunt',3]]},
-  {n:'석궁병의 뜰',map:'colo',m:[['grunt',2],['archer',2]]},
-  {n:'늑대 사냥터',map:'plaza',m:[['wolf',4],['grunt',1]]},
-  {n:'바위 거인 왕의 광장',map:'plaza',m:[['golemKing',1]]},
-  {n:'불타는 함정',map:'trap',m:[['grunt',2],['caster',2],['wolf',1]]},
-  {n:'폭탄 고블린 소굴',map:'ruins',m:[['bomber',3],['archer',2],['grunt',1]]},
-  {n:'주술사의 제단',map:'colo',m:[['shaman',1],['knight',2],['grunt',2]]},
-  {n:'서리 마녀의 폐허',map:'ruins',m:[['witch',1]]},
-  {n:'서리 회랑',map:'flat',m:[['frost',2],['knight',1],['wolf',2]]},
-  {n:'붕괴 지대',map:'trap',m:[['brute',2],['archer',2],['bomber',1]]},
-  {n:'최후의 방벽',map:'plaza',m:[['knight',2],['shaman',1],['caster',2],['wolf',2]]},
-  {n:'화염 군주의 방',map:'colo',m:[['boss',1]]}
-];
-const SHOP_AFTER=new Set([1,3,5,7,9,10]);
-const XPN=[25,60,110,180,270,380,500,640,800,980,1180,1400,1650];
+/* every raid run is generated from a seed, so each run has different rooms, maps, monster mixes and room twists.
+   the host picks the seed; the guest rebuilds the same plan from it */
+function srng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const MCOST={grunt:1,archer:1.2,wolf:.8,bomber:1,caster:1.5,frost:1.4,knight:2,shaman:1.8,brute:3};
+const MTIER=[['grunt','archer','wolf','bomber'],['caster','frost','knight','shaman'],['brute']];
+const MNAME={grunt:'해골',archer:'석궁병',wolf:'늑대',bomber:'폭탄 고블린',caster:'마도사',shaman:'주술사',frost:'서리 정령',knight:'방패 기사',brute:'골렘'};
+const MAPN={colo:'투기장',flat:'벌판',trap:'함정 지대',plaza:'광장',ruins:'폐허'};
+const RMOD={
+  elite:{n:'정예',d:'강력한 정예 몬스터가 섞여 있어요 (보상 3배)'},
+  gold:{n:'황금',d:'이 방에선 코인 2배'},
+  wave:{n:'증원',d:'다 쓰러뜨리면 한 번 더 몰려와요'},
+  bless:{n:'축복',d:'처치할 때마다 체력 회복'},
+  swarm:{n:'떼거리',d:'약하지만 수가 아주 많아요'},
+  fury:{n:'광란',d:'몬스터가 더 자주 공격 · 경험치 1.5배'}
+};
+const RMK=Object.keys(RMOD);
+let ROOMS=[],SHOP_AFTER=new Set(),RSEED=0;
+function genRaid(seed){
+  const R=srng(seed),pick=a=>a[Math.floor(R()*a.length)];
+  const mids=R()<.5?['golemKing','witch']:['witch','golemKing'],bosses=[...mids,'boss'];
+  const rooms=[],shop=new Set();let lastMod=null;
+  [4,4,5].forEach((n,a)=>{
+    for(let k=0;k<n;k++){
+      const lv=rooms.length,pool=MTIER.slice(0,lv<2?1:lv<7?2:3).flat();
+      let mod=lv>0&&R()<.55?pick(RMK):null;if(mod===lastMod)mod=null;lastMod=mod;
+      let bud=2.8+lv*.62+R()*1.4;if(mod==='swarm')bud*=1.6;
+      const cnt={};let main='grunt',g=0;
+      while(bud>.7&&g++<60){const t=mod==='swarm'&&R()<.7?pick(['grunt','wolf','bomber']):pick(pool);if(MCOST[t]>bud+.3)continue;cnt[t]=(cnt[t]||0)+1;bud-=MCOST[t];if(!cnt[main]||cnt[t]>cnt[main])main=t}
+      const map=pick(lv===0?['flat','colo','plaza']:['colo','flat','trap','plaza','ruins']);
+      rooms.push({n:(mod?'['+RMOD[mod].n+'] ':'')+MNAME[main]+'의 '+MAPN[map],map,m:Object.entries(cnt),mod});
+      if(k===1||k===n-1&&a===2)shop.add(lv);
+    }
+    const b=bosses[a];
+    rooms.push({n:MONS[b].n+'의 '+(a===2?'옥좌':MAPN[pick(['plaza','ruins','colo'])]),map:a===2?pick(['colo','plaza','flat']):pick(['plaza','ruins','colo']),m:[[b,1]]});
+    if(a<2)shop.add(rooms.length-1);
+  });
+  for(const r of rooms)if(r.m[0][0]!=='boss'&&MONS[r.m[0][0]].boss&&!r.n.includes(MAPN[r.map]))r.n=MONS[r.m[0][0]].n+'의 '+MAPN[r.map];
+  ROOMS=rooms;SHOP_AFTER=shop;RSEED=seed;
+}
+genRaid(1)
+const XPN=[25,60,110,180,270,380,500,640,800,980,1180,1400,1650,1950,2300,2700];
 /* boss rewards: one random trait each */
 const TRAITS=[
   {id:'fire',n:'화염 부여',d:'공격이 적을 불태워 2초간 지속 피해',c:'#ff8a3a'},
@@ -1708,7 +1733,7 @@ const MACT={
     J(f,c){lockAct(f,1.1,'gs0',0,0,.55);ringFx(f.x,f.y+.05,f.z,0xff3030,1,true);strike(f,.55,.15,{range:4.6,arc:1.7,H:{dmg:mdmg(f),stun:.5,kb:12,up:4,fx:0xff6a2a}});after(f,.55,()=>{arcFx(f.x,f.y+1.6,f.z,f.face,'g',0xff6a2a,0,.22,1.6);sfx('whoosh',2);shake=Math.max(shake,.3)})},
     K(f,c){const P=groundPt(c,14);lockAct(f,1.4,'overhead',0,0,.9);markZone(P.x,P.y,P.z,4.5,0xff3030,.9);after(f,.9,()=>{explode(f,P.x,P.y,P.z,4.5,{dmg:mdmg(f,1.4),stun:.9,kb:10,up:7},0xff5a1a);for(let i=0;i<8;i++){const a=i/8*TAU;lineFx(P.x,P.y+.1,P.z,P.x+Math.sin(a)*4.5,P.y+.1,P.z+Math.cos(a)*4.5,0xff5a1a,1.5,.4)}if(isPvP()||1)screenFlash(.15,'#ff9060')})},
     L(f,c){lockAct(f,1.2,'cast2',0,1,.5);after(f,.5,()=>{const o=tipPos(f);for(let i=0;i<5;i++)fireAt(f,AIM(c),13,{kind:'fire',r:.5,life:1.8,boom:fireball(f,2,.55)},(i-2)*.22,.04,o);sfx('fire')})},
-    S:bossRage
+    S:bossRage,D:bossLeap
   },
   wolf:{
     J(f,c){lockAct(f,.6,'punch0',0,0,.25);strike(f,.25,.1,{range:2,arc:1.3,H:{dmg:mdmg(f),stun:.25,kb:3,fx:0xd0d0e0}});after(f,.25,()=>{arcFx(f.x,f.y+1,f.z,f.face,'w',0xd0d0e0);sfx('slash',.8)})},
@@ -1740,7 +1765,7 @@ const MACT={
       after(f,.9,()=>{if(f.local){f.x=P.x;f.z=P.z;f.y=P.y;f.vx=f.vz=0}explode(f,P.x,P.y,P.z,4.2,{dmg:mdmg(f,1.4),stun:.9,kb:10,up:7,fx:0x40e0ff},0xa0a0b0);screenFlash(.12,'#a0e8ff')})},
     L(f,c){lockAct(f,1.2,'throw',0,1,.6);burst(f.x,f.y+3,f.z,10,0x8a8a96,3,{dust:true,fy:f.y});
       after(f,.6,()=>{const o=tipPos(f);fireAt(f,AIM(c),15,{kind:'rock',r:.75,life:1.8,boom:(x,y,z)=>explode(f,x,Math.max(0,groundAt(x,z,y),y-.8),z,2.8,{dmg:mdmg(f,1.1),stun:.6,kb:9,up:4,fx:0xa0a0b0},0xa0a0b0)},0,.03,o);sfx('whoosh',1.8)})},
-    S:bossRage
+    S:bossRage,D:bossLeap
   },
   witch:{
     J(f,c){lockAct(f,1,'cast2',0,1,.5);after(f,.5,()=>{const o=tipPos(f);for(let i=0;i<5;i++)fireAt(f,AIM(c),17,{kind:'ice',r:.4,life:1.5,H:{dmg:mdmg(f,.8),stun:.2,kb:3,slow:.6,slowT:1.5,fx:0x9fe8ff}},(i-2)*.16,.02,o);sfx('freeze')})},
@@ -1751,13 +1776,34 @@ const MACT={
         if(Math.hypot(x,z)<AR-2.5&&!inPit(x,z,-1.5)&&!SOLIDS.some(S=>inside(S,x,z,1.2))){f.x=x;f.z=z;f.y=Math.max(0,groundAt(x,z,5));f.vx=f.vz=0;break}}}
         burst(f.x,f.y+1.5,f.z,30,0x9fe8ff,6,{life:.8,fy:f.y});ringFx(f.x,f.y+.1,f.z,0x9fe8ff,1.4,true);sfx('magic',.7)});
       after(f,.75,()=>{const o=tipPos(f);for(let i=0;i<3;i++)fireAt(f,AIM(c),17,{kind:'ice',r:.4,life:1.5,H:{dmg:mdmg(f,.8),stun:.2,kb:3,slow:.6,slowT:1.5,fx:0x9fe8ff}},(i-1)*.12,.02,o)})},
-    S:bossRage
+    S:bossRage,D:bossLeap
   }
 };
+/* bosses are big and used to get stuck on cover: when blocked they leap onto the target */
+function clearNear(x,z){
+  const L=AR-3;x=clamp(x,-L,L);z=clamp(z,-L,L);
+  for(let i=0;i<24;i++){const a=i*2.4,d=i*.45,X=x+Math.sin(a)*d,Z=z+Math.cos(a)*d;
+    if(Math.hypot(X,Z)<AR-2.5&&!inPit(X,Z,-1.5)&&!SOLIDS.some(S=>S.t!=='ramp'&&inside(S,X,Z,1.3)))return [X,Z]}
+  return [x,z];
+}
+function bossLeap(f,c){
+  const P=groundPt(c,20),[x,z]=clearNear(P.x,P.z),y=Math.max(0,groundAt(x,z,0));
+  const col=f.H.rageC||0xff3030;
+  lockAct(f,1.6,'slam',0,0,1);if(f.local){f.vy=13;f.y+=.02;f.grounded=false;f.vx=f.vz=0}
+  markZone(x,y,z,4.2,0xff3030,1);sfx('whoosh',2.2);burst(f.x,f.y+.5,f.z,20,col,6,{dust:true,fy:f.y});
+  after(f,1,()=>{if(f.local){f.x=x;f.z=z;f.y=y;f.vx=f.vz=0;f.vy=-4}explode(f,x,y,z,4.2,{dmg:mdmg(f,1.2),stun:.8,kb:11,up:6,fx:col},col);shake=Math.max(shake,.5);screenFlash(.12,'#ffb080');
+    for(let i=0;i<8;i++){const a=i/8*TAU;lineFx(x,y+.1,z,x+Math.sin(a)*4.2,y+.1,z+Math.cos(a)*4.2,col,1.5,.4)}});
+}
 /* every boss: at half health it roars, gets angry and calls two minions */
 function bossRage(f,c){
-  const H=f.H;lockAct(f,1.2,'roar',0,0,.3);f.armor=1.2;f.rage=99;ringFx(f.x,f.y+.1,f.z,H.rageC||0xff3030,2.4,true);sfx('ult');ann(H.n+'의 분노!','부하 소환 · 공격력 상승');
-  const L=AR-4;if(f.local)for(const s of [-1,1])spawnMon(H.sum||'grunt',clamp(f.x+s*3.5,-L,L),clamp(f.z,-L,L));
+  const H=f.H;lockAct(f,1.2,'roar',0,0,.3);f.armor=1.2;f.rage=99;ringFx(f.x,f.y+.1,f.z,H.rageC||0xff3030,2.4,true);sfx('ult');ann(H.n+'의 분노!','부하 4마리 소환 · 공격력 상승');
+  if(f.local){
+    const b=Math.atan2(-f.x,-f.z);
+    for(const s of [-1,1]){
+      let p=clearNear(f.x+Math.sin(b+s*1.6)*3.5,f.z+Math.cos(b+s*1.6)*3.5);spawnMon(H.sum||'grunt',p[0],p[1]);
+      p=clearNear(f.x-Math.sin(b+s*.5)*6,f.z-Math.cos(b+s*.5)*6);if(H.sumR)spawnMon(H.sumR,p[0],p[1]);
+    }
+  }
 }
 function ultFx(f){
   sfx('ult');ultBanner(f);burst(f.x,f.y+1.2,f.z,40,f.H.acc,8,{up:4,life:1.2,fy:f.y});ringFx(f.x,f.y+.1,f.z,f.H.acc,1.6,true);ringFx(f.x,f.y+1.4,f.z,0xffffff,1.4);
@@ -2038,12 +2084,14 @@ function monAI(m,dt){
   if(!los){inp.mx+=-uz*m.strafe;inp.mz+=ux*m.strafe}
   steer(m,inp,m.strafe);
   const ml=Math.hypot(inp.mx,inp.mz);if(ml>1){inp.mx/=ml;inp.mz/=ml}
+  if(H.boss){if(m.lock<=0&&(!los||ml>.3&&m.moved<1.2&&d>H.range))m.blockT=(m.blockT||0)+dt;else m.blockT=Math.max(0,(m.blockT||0)-dt*2)}
   if(m.grounded&&ml>.3&&m.moved<.8&&m.lock<=0){m.stuck=(m.stuck||0)+dt;if(m.stuck>.5){inp.j=true;m.stuck=0;m.strafe*=-1}}else m.stuck=0;
   if(canAct(m)&&m.atkCd<=0){
     const facing=Math.abs(angDiff(m.face,Math.atan2(dx,dz)))<.5,dd=d-reach;
     let k=null;
     if(H.kind==='boss'){
       if(!m.summoned&&m.hp<m.mhp*.5){m.summoned=true;k='S'}
+      else if(m.blockT>1.2&&simT>(m.leapCd||0)||d>17&&simT>(m.leapCd||0)+4){k='D';m.leapCd=simT+4.5;m.blockT=0}
       else if(H.id==='witch'){
         if(d<5.5)k=Math.random()<.6?'K':'L';
         else if(d<H.range&&los&&facing)k=Math.random()<.8?'J':'L';
@@ -2063,7 +2111,7 @@ function monAI(m,dt){
     }else if(H.kind==='slam'){if(dd<2.6&&Math.random()<.35)k='K';else if(dd<H.range&&facing)k='J'}
     else if(ranged){if(d<H.range&&los&&facing)k='J'}
     else if(dd<H.range&&facing&&Math.abs(t.y-m.y)<1.6)k='J';
-    if(k){monAct(m,k);m.atkCd=H.cd*rnd(.8,1.25)*(k==='S'?.5:1)*(m.rage>0?.8:1)}
+    if(k){monAct(m,k);m.atkCd=H.cd*rnd(.8,1.25)*(k==='S'?.5:1)*(m.rage>0?.8:1)*(curMod()==='fury'?.65:1)}
   }
   return inp;
 }
@@ -2095,13 +2143,26 @@ function spawnMon(type,x,z,id){
   const H=MONS[type],m=newF(H,0xff4058);
   m.isMon=true;m.type=type;m.id=id??++RAID.monSeq;
   const duo=net.on&&mode==='raid';
-  m.mhp=m.hp=Math.round(H.hp*(H.boss?1:1+.09*RAID.room)*(duo?1.6:1));m.atkM=H.boss?1:1+.06*RAID.room;
+  m.mhp=m.hp=Math.round(H.hp*(H.boss?1:(1+.09*RAID.room)*(curMod()==='swarm'?.6:1))*(duo?1.6:1));m.atkM=H.boss?1:1+.06*RAID.room;
   m.local=raidAuth();m.x=x;m.z=z;m.y=Math.max(0,groundAt(x,z,5));m.face=PI;m.turnRate=H.turn||5;m.atkCd=rnd(1,2);m.strafe=Math.random()<.5?1:-1;m.aimP=chest(me);m.retT=0;
   m.rig.ring.material.opacity=.4;
   mkBar(m,H.boss?0xff6a2a:0xff4058);
   mons.push(m);
   ringFx(x,m.y+.05,z,0xff4058,H.sc,true);burst(x,m.y+1,z,20,0xff4058,5,{up:3,fy:m.y});
   return m;
+}
+function curMod(){return mode==='raid'&&ROOMS[RAID.room]?ROOMS[RAID.room].mod:null}
+function makeElite(m){
+  if(m.elite)return;m.elite=true;
+  if(m.local){m.mhp=m.hp=Math.round(m.mhp*2.4)}m.atkM*=1.3;
+  m.rig.ring.material.color.setHex(0xffc83d);m.rig.ring.material.opacity=.8;
+  if(m.bar&&m.bar.fg.material)m.bar.fg.material.color.setHex(0xffc83d);
+  ringFx(m.x,m.y+.1,m.z,0xffc83d,1.6,true);floatText(m.x,m.y+2.8*m.H.sc,m.z,'정예!','crit');
+}
+function spawnRoom(list,wave){
+  const made=[];
+  for(const [type,n] of list)for(let k=0;k<n;k++){const p=MONS[type].boss?clearNear(0,10*AR/17.2):spawnPt();made.push(spawnMon(type,p[0],p[1]))}
+  if(!wave&&curMod()==='elite'){const c=made.filter(m=>!m.H.boss);for(let i=0;i<Math.min(c.length,1+(RAID.room>7?1:0));i++)makeElite(c.splice(Math.floor(Math.random()*c.length),1)[0])}
 }
 function monDie(m){
   if(m.dummy){m.hp=0;m.koT=0;m.reviveT=1.4;interrupt(m);m.vy=5;m.grounded=false;sfx('heavy');burst(m.x,m.y+1.2,m.z,30,0xffd080,8,{fy:m.y});return}
@@ -2114,7 +2175,9 @@ function monDie(m){
 function reward(m){
   if(m.rewarded)return;m.rewarded=true;RAID.kills++;
   if(!m.H.xp&&!m.H.coin)return;
-  const gx=Math.round(m.H.xp*(tr(me,'wise')?1.1:1)),gc=Math.round(m.H.coin*(tr(me,'luck')?1.15:1));
+  const md=curMod(),el=m.elite?3:1;
+  const gx=Math.round(m.H.xp*el*(md==='fury'?1.5:1)*(tr(me,'wise')?1.1:1)),gc=Math.round(m.H.coin*el*(md==='gold'?2:1)*(tr(me,'luck')?1.15:1));
+  if(md==='bless'&&me.hp>0){me.hp=Math.min(me.mhp,me.hp+me.mhp*.06);floatText(me.x,me.y+2.4,me.z,'축복 +체력','info')}
   me.xp+=gx;me.coins+=gc;
   floatText(m.x,m.y+2.6*m.H.sc,m.z,`+${gx} XP · +${gc} 코인`,'info');sfx('coin');
   checkLevel(me);
@@ -2141,10 +2204,10 @@ function enterRoom(i){
   RAID.room=i;RAID.ph='intro';RAID.t=0;RAID.ready=-1;RAID.deadT=0;
   $('shop').hidden=true;
   clearMons();clearCombat();buildMap(ROOMS[i].map);placeRaid();reviveMe(.4);
-  if(raidAuth())for(const [type,n] of ROOMS[i].m)for(let k=0;k<n;k++){const p=MONS[type].boss?[0,8*AR/17.2]:spawnPt();spawnMon(type,p[0],p[1])}
+  RAID.wave2=false;if(raidAuth())spawnRoom(ROOMS[i].m);
   const bossRoom=ROOMS[i].m.some(r=>MONS[r[0]].boss);
   if(bossRoom&&me.hp>0)me.hp=me.mhp;
-  ann('방 '+(i+1)+' / '+ROOMS.length,ROOMS[i].n+(bossRoom?' · 체력 완전 회복':''));sfx('bell');
+  ann('방 '+(i+1)+' / '+ROOMS.length,ROOMS[i].n+(bossRoom?' · 체력 완전 회복':ROOMS[i].mod?' · '+RMOD[ROOMS[i].mod].d:''));sfx('bell');
 }
 function setRaidPh(ph,win){
   if(RAID.ph===ph)return;
@@ -2170,7 +2233,9 @@ function raidStep(dt){
   if(ph==='intro'&&RAID.t>1.6)setRaidPh('fight');
   else if(ph==='fight'){
     if(me.hp<=0&&(!op||op.hp<=0)){RAID.deadT+=dt;if(RAID.deadT>2.2)setRaidPh('over',false)}
-    else{RAID.deadT=0;if(RAID.t>1&&mons.every(m=>m.hp<=0))setRaidPh('clear')}
+    else{RAID.deadT=0;if(RAID.t>1&&mons.every(m=>m.hp<=0)){
+      if(curMod()==='wave'&&!RAID.wave2){RAID.wave2=true;ann('증원!','몬스터가 또 몰려와요');sfx('bell');spawnRoom(ROOMS[RAID.room].m.map(([t,n])=>[t,Math.max(1,Math.ceil(n*.7))]),true)}
+      else setRaidPh('clear')}}
   }
   else if(ph==='clear'&&RAID.t>(ROOMS[RAID.room].m.some(r=>MONS[r[0]].boss)?4.2:2.8)){
     if(RAID.room>=ROOMS.length-1)setRaidPh('over',true);
@@ -2181,6 +2246,7 @@ function raidStep(dt){
   else if(ph==='over'&&net.on&&net.rm===RAID.runNo&&net.oppRm===RAID.runNo)startRaidRun();
 }
 function startRaidRun(){
+  genRaid(1+Math.floor(Math.random()*2e9));
   RAID.runNo++;RAID.kills=0;resetProgress(me);me.cmbMax=0;$('result').hidden=true;net.rm=-1;enterRoom(0);
 }
 function beginRaid(coop){
@@ -2291,7 +2357,7 @@ function applyPose(f,dt){
   const lay=f.hp<=0?-PI/2*clamp(f.koT*2.2,0,1):(f.stun>0&&f.y-groundAt(f.x,f.z,f.y)>.3?-.6:0);
   r.g.rotation.x+=(lay-r.g.rotation.x)*Math.min(1,dt*10);
   if(f.hp<=0)r.g.position.y=f.y+.25*clamp(f.koT*2.2,0,1)*f.H.sc-(f.isMon&&!f.dummy?Math.max(0,f.koT-1)*1.2:0);
-  const s=(f.mechT>0?1.45:f.giantT>0?1.5:1)*(f.rage>0?1.22:1);r.g.scale.setScalar(r.g.scale.x+(s-r.g.scale.x)*Math.min(1,dt*8));
+  const s=(f.mechT>0?1.45:f.giantT>0?1.5:1)*(f.rage>0?1.22:1)*(f.elite?1.3:1);r.g.scale.setScalar(r.g.scale.x+(s-r.g.scale.x)*Math.min(1,dt*8));
   const fl=f.flash>0;
   for(const m of r.mats){m.emissive.setHex(fl?0xffffff:0);m.emissiveIntensity=fl?1.2:0}
   if(!fl&&(f.buff.pw>0||f.rage>0)){r.acc.emissive.setHex(0xff2020);r.acc.emissiveIntensity=.8+Math.sin(f.t*14)*.4}
@@ -2428,8 +2494,8 @@ function netSend(dt){
   }else if(mode==='raid'){
     d.rdy=RAID.ready;
     if(net.host){
-      d.rd=[RAID.room,RPH.indexOf(RAID.ph),RAID.runNo,RAID.win?1:0];
-      d.mo=mons.map(m=>[m.id,MONK.indexOf(m.type),r2(m.x),r2(m.y),r2(m.z),r2(m.face),r2(m.hp),m.mhp,(m.stun>0?1:0)|(!m.grounded?2:0)|(m.rage>0?4:0)]);
+      d.rd=[RAID.room,RPH.indexOf(RAID.ph),RAID.runNo,RAID.win?1:0,RSEED];
+      d.mo=mons.map(m=>[m.id,MONK.indexOf(m.type),r2(m.x),r2(m.y),r2(m.z),r2(m.face),r2(m.hp),m.mhp,(m.stun>0?1:0)|(!m.grounded?2:0)|(m.rage>0?4:0)|(m.elite?8:0)]);
       d.mev=net.mev;
     }else d.hit=net.mh;
   }
@@ -2502,7 +2568,8 @@ function netApplyMonHit(a){
   hitFx(m,dmg);if(m.hp<=0)monDie(m);
 }
 function syncRaid(rd){
-  const [rm_,phi,rn,win]=rd.map(v=>num(v));const ph=RPH[phi]||'intro';
+  const [rm_,phi,rn,win,sd]=rd.map(v=>num(v));const ph=RPH[phi]||'intro';
+  if(sd&&sd!==RSEED){genRaid(sd);RAID.room=-1}
   if(rn!==RAID.runNo){RAID.runNo=rn;RAID.kills=0;resetProgress(me);$('result').hidden=true;net.rm=-1;enterRoom(rm_)}
   else if(rm_!==RAID.room)enterRoom(rm_);
   if(ph!==RAID.ph)setRaidPh(ph,win===1);
@@ -2517,7 +2584,7 @@ function syncMons(list){
     const hp=num(a[6]);
     if(hp<m.hp-.4){const dd=m.hp-hp,shown=dd-(m.pend||0);m.pend=Math.max(0,(m.pend||0)-dd);if(shown>.5)hitFx(m,shown)}
     m.hp=hp;
-    const fl=num(a[8]);m.stun=fl&1?1:0;m.airR=!!(fl&2);m.rage=fl&4?1:0;
+    const fl=num(a[8]);m.stun=fl&1?1:0;m.airR=!!(fl&2);m.rage=fl&4?1:0;if(fl&8&&!m.elite)makeElite(m);
     if(hp<=0&&!m.rewarded){m.koT=0;m.dead=true;burst(m.x,m.y+1.2*m.H.sc,m.z,40,m.H.acc,9,{life:1.2,fy:m.y});sfx('heavy');if(m.H.boss){slowT=1.3;screenFlash(.6,'#ffd080')}reward(m)}
   }
   for(const m of mons.slice())if(!seen.has(m.id)){disposeF(m);mons=mons.filter(x=>x!==m)}
@@ -2946,7 +3013,7 @@ function sim(dt){
 }
 function combatStep(dt){stepTimers(dt);stepProjs(dt);stepStrikes(dt);stepZones(dt)}
 
-if(location.hostname==='localhost')window.__oh={TEST,setBrain:lv=>{brainMe=mkBrain(lv)},get me(){return me},get op(){return op},get mons(){return mons},M,RAID,get mode(){return mode},doAction:k=>doAction(me,k),setUlt:v=>{me.ult=v},net,look:(y,p)=>{camYaw=y;camPitch=p},get aimHit(){return aimHit},solidAt,groundAt,buildMap,startTrain,startRaid:()=>beginRaid(false),enterRoom,
+if(location.hostname==='localhost')window.__oh={TEST,get ROOMS(){return ROOMS},genRaid,get SHOP(){return SHOP_AFTER},setBrain:lv=>{brainMe=mkBrain(lv)},get me(){return me},get op(){return op},get mons(){return mons},M,RAID,get mode(){return mode},doAction:k=>doAction(me,k),setUlt:v=>{me.ult=v},net,look:(y,p)=>{camYaw=y;camPitch=p},get aimHit(){return aimHit},solidAt,groundAt,buildMap,startTrain,startRaid:()=>beginRaid(false),enterRoom,
   killAll:()=>{for(const m of mons)if(m.local&&m.hp>0){m.hp=0;monDie(m)}},get curMap(){return curMap},buyItem,grantTrait:()=>grantTrait(me),TRAITS,setTraits:a=>{me.traits=a.slice();recalc(me)},addItem:(t,x,z)=>addItem(++itemSeq,t,x,z),get items(){return items},E};
 buildMap('colo');renderHeroes();demoSetup();
 requestAnimationFrame(frame);
