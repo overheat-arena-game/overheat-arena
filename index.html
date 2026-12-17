@@ -462,7 +462,7 @@ const MNAME={grunt:'해골',archer:'석궁병',wolf:'늑대',bomber:'폭탄 고�
 const MAPN={colo:'투기장',flat:'벌판',trap:'함정 지대',plaza:'광장',ruins:'폐허'};
 const RMOD={
   elite:{n:'정예',d:'강력한 정예 몬스터가 섞여 있어요 (보상 3배)'},
-  gold:{n:'황금',d:'이 방에선 코인 2배'},
+  gold:{n:'황금',d:'이 방에선 코인 1.5배'},
   wave:{n:'증원',d:'다 쓰러뜨리면 한 번 더 몰려와요'},
   bless:{n:'축복',d:'처치할 때마다 체력 회복'},
   swarm:{n:'떼거리',d:'약하지만 수가 아주 많아요'},
@@ -473,11 +473,11 @@ let ROOMS=[],SHOP_AFTER=new Set(),RSEED=0;
 function genRaid(seed){
   const R=srng(seed),pick=a=>a[Math.floor(R()*a.length)];
   const mids=R()<.5?['golemKing','witch']:['witch','golemKing'],bosses=[[mids[0]],[mids[1]],['golemKing','witch'],['boss']],BK=[1,1.1,.85,1.25];
-  const rooms=[],shop=new Set();let lastMod=null;
+  const rooms=[],shop=new Set();let lastMod=null,golds=0;
   [4,5,5,6].forEach((n,a)=>{
     for(let k=0;k<n;k++){
       const lv=rooms.length,pool=MTIER.slice(0,lv<2?1:lv<8?2:3).flat();
-      let mod=lv>0&&R()<.55?pick(RMK):null;if(mod===lastMod)mod=null;lastMod=mod;
+      let mod=lv>0&&R()<.55?pick(RMK):null;if(mod===lastMod||mod==='gold'&&(golds>=2||lv<3))mod=null;if(mod==='gold')golds++;lastMod=mod;
       let bud=2.8+Math.min(lv,18)*.55+R()*1.4;if(mod==='swarm')bud*=1.6;
       const cnt={};let main='grunt',g=0;
       while(bud>.7&&g++<60){const t=mod==='swarm'&&R()<.7?pick(['grunt','wolf','bomber']):pick(pool);if(MCOST[t]>bud+.3)continue;cnt[t]=(cnt[t]||0)+1;bud-=MCOST[t];if(!cnt[main]||cnt[t]>cnt[main])main=t}
@@ -2176,7 +2176,7 @@ function reward(m){
   if(m.rewarded)return;m.rewarded=true;RAID.kills++;
   if(!m.H.xp&&!m.H.coin)return;
   const md=curMod(),el=m.elite?3:1;
-  const gx=Math.round(m.H.xp*el*(md==='fury'?1.5:1)*(tr(me,'wise')?1.1:1)),gc=Math.round(m.H.coin*el*(md==='gold'?2:1)*(tr(me,'luck')?1.15:1));
+  const gx=Math.round(m.H.xp*el*(md==='fury'?1.5:1)*(tr(me,'wise')?1.1:1)),gc=Math.round(m.H.coin*el*(md==='gold'?1.5:1)*(tr(me,'luck')?1.15:1));
   if(md==='bless'&&me.hp>0){me.hp=Math.min(me.mhp,me.hp+me.mhp*.06);floatText(me.x,me.y+2.4,me.z,'축복 +체력','info')}
   me.xp+=gx;me.coins+=gc;
   floatText(m.x,m.y+2.6*m.H.sc,m.z,`+${gx} XP · +${gc} 코인`,'info');sfx('coin');
